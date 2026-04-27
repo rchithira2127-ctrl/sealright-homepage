@@ -1,492 +1,311 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import FooterSection from "./Homepage/sections/FooterSection";
 
-gsap.registerPlugin(ScrollTrigger);
+export const HeroSection = () => (
+  <section className="relative pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto overflow-hidden">
+    <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#001e40]/5 rounded-full blur-[120px] -mr-48 -mt-48 pointer-events-none" />
+    <div className="relative z-10 max-w-4xl">
+      <div className="inline-flex items-center gap-2 mb-6">
+        <div className="h-px w-8 bg-[#fabd00]" />
+        <span className="text-xs font-black tracking-[0.3em] text-[#43474f] uppercase">OUR PORTFOLIO</span>
+      </div>
+      <h1 className="text-6xl md:text-8xl font-extrabold text-[#001e40] tracking-tighter leading-[0.9] mb-10">
+        Crafting <br /><span className="text-[#fabd00]">Impermeable</span> Spaces
+      </h1>
+      <p className="text-xl md:text-2xl text-[#43474f] max-w-2xl leading-relaxed font-light">
+        Witness the evolution from structural vulnerability to absolute protection. We don&apos;t just seal; we redefine architectural durability across Chennai&apos;s skyline.
+      </p>
+    </div>
+  </section>
+);
 
-// ─── Data ─────────────────────────────────────────────────────────────────────
+export const BeforeAfterSection = () => {
+  const [sliderPos, setSliderPos] = useState(50);
+  const containerRef = React.useRef<HTMLDivElement>(null);
 
-const FILTERS = ["All", "Terrace", "Basement", "Industrial", "Facade"];
+  const getPercent = (clientX: number) => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
+    setSliderPos((x / rect.width) * 100);
+  };
 
-const projects = [
-  {
-    id: 1,
-    category: "Terrace",
-    title: "Adyar Residential Tower",
-    subtitle: "Multi-stage Terrace Waterproofing",
-    area: "4,500 sq.ft",
-    duration: "12 Days",
-    year: "2024",
-    tag: "Flagship Project",
-    tagColor: "bg-[var(--tertiary-fixed-dim)] text-[var(--on-tertiary-fixed)]",
-    desc: "This 4,500 sq.ft terrace was compromised by severe slab leakage. Our multi-stage SealRight system engineered a permanent, heat-reflective barrier using crystalline tech and SRI > 105 topcoat.",
-    highlights: [
-      { icon: "🛡️", title: "Absolute Sealing", desc: "Hydrostatic pressure resistant membrane." },
-      { icon: "☀️", title: "Thermal Shield", desc: "SRI > 105 top-coat reducing indoor temperature." },
-      { icon: "⚡", title: "7-Layer System", desc: "Military-grade polymer composite application." },
-    ],
-  },
-  {
-    id: 2,
-    category: "Basement",
-    title: "T Nagar Commercial Complex",
-    subtitle: "Negative Pressure Grouting",
-    area: "8,200 sq.ft",
-    duration: "18 Days",
-    year: "2024",
-    tag: "Deep Injection",
-    tagColor: "bg-[var(--primary)] text-white",
-    desc: "Underground parking plagued by hydrostatic water ingress. Our high-pressure PU injection system sealed every micro-crack, restoring structural integrity without demolition.",
-    highlights: [
-      { icon: "💉", title: "PU Injection", desc: "High-pressure epoxy sealing of micro-cracks." },
-      { icon: "🔬", title: "Crystalline Tech", desc: "Self-sealing concrete matrix treatment." },
-      { icon: "🏗️", title: "No Demolition", desc: "Structural recovery without reconstruction." },
-    ],
-  },
-  {
-    id: 3,
-    category: "Industrial",
-    title: "Ambattur Pharma Facility",
-    subtitle: "Heavy-Duty Epoxy Flooring",
-    area: "12,000 sq.ft",
-    duration: "8 Days",
-    year: "2023",
-    tag: "Industrial Grade",
-    tagColor: "bg-[var(--secondary)] text-white",
-    desc: "Pharmaceutical-grade anti-static epoxy flooring for a GMP-certified manufacturing floor. Zero VOC, chemical resistant, and seamless hygienic finish meeting FDA guidelines.",
-    highlights: [
-      { icon: "🧪", title: "Anti-Static", desc: "ESD-safe flooring for sensitive equipment." },
-      { icon: "🌿", title: "Zero VOC", desc: "Safe for pharmaceutical environments." },
-      { icon: "✨", title: "Seamless Finish", desc: "Hygienic, GMP-certified surface." },
-    ],
-  },
-  {
-    id: 4,
-    category: "Facade",
-    title: "Anna Nagar Heritage Building",
-    subtitle: "Facade Restoration & Coating",
-    area: "6,800 sq.ft",
-    duration: "22 Days",
-    year: "2023",
-    tag: "Heritage Restore",
-    tagColor: "bg-[var(--tertiary)] text-white",
-    desc: "A 40-year-old residential facade suffering from carbonation and rebar corrosion. Deep structural cleaning, anti-carbonation coating, and elastomeric finish extended lifespan by 25 years.",
-    highlights: [
-      { icon: "🏛️", title: "Anti-Carbonation", desc: "Protective barrier against CO₂ ingress." },
-      { icon: "🔧", title: "Rebar Passivation", desc: "Stops corrosion at the source." },
-      { icon: "🎨", title: "Elastomeric Coat", desc: "Bridges hairline cracks dynamically." },
-    ],
-  },
-  {
-    id: 5,
-    category: "Basement",
-    title: "OMR IT Park — Block C",
-    subtitle: "Tanking & Drainage System",
-    area: "15,000 sq.ft",
-    duration: "30 Days",
-    year: "2023",
-    tag: "Large Scale",
-    tagColor: "bg-[var(--primary-container)] text-white",
-    desc: "Multi-level basement tanking for a 5-storey IT park. Combination of external membrane waterproofing and internal cavity drainage channel system for 100% dry basement guarantee.",
-    highlights: [
-      { icon: "🌊", title: "Cavity Drainage", desc: "Managed water system with sump pump." },
-      { icon: "🛡️", title: "External Membrane", desc: "HDPE sheet bonded to structure." },
-      { icon: "✅", title: "100% Guarantee", desc: "Dry basement lifetime assurance." },
-    ],
-  },
-  {
-    id: 6,
-    category: "Terrace",
-    title: "Velachery Apartment Block",
-    subtitle: "Terrace Garden Waterproofing",
-    area: "3,200 sq.ft",
-    duration: "10 Days",
-    year: "2024",
-    tag: "Green Roof",
-    tagColor: "bg-green-700 text-white",
-    desc: "Root-resistant waterproofing membrane for a terrace garden installation. Dual-layer protection with drainage board, filter fabric, and root barrier to protect the structure permanently.",
-    highlights: [
-      { icon: "🌱", title: "Root Barrier", desc: "High-density polyethylene root-proof layer." },
-      { icon: "💧", title: "Drainage Board", desc: "Efficient water retention and runoff." },
-      { icon: "🔒", title: "Dual-Layer", desc: "Belt-and-suspenders membrane system." },
-    ],
-  },
-];
+  const startDrag = () => {
+    const onMove = (e: MouseEvent) => getPercent(e.clientX);
+    const onUp = () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+    };
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
+  };
 
-const stats = [
-  { value: "500+", label: "Projects Completed" },
-  { value: "12Y", label: "Years of Excellence" },
-  { value: "100%", label: "Leak-Free Guarantee" },
-  { value: "48H", label: "Emergency Response" },
-];
-
-// ─── Animation Variants ────────────────────────────────────────────────────────
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
-  visible: (i: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
-
-const cardVariant = {
-  hidden: { opacity: 0, y: 40, scale: 0.97 },
-  visible: (i: number = 0) => ({
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] },
-  }),
-  exit: { opacity: 0, scale: 0.95, transition: { duration: 0.25 } },
-};
-
-// ─── Component ─────────────────────────────────────────────────────────────────
-
-export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState("All");
-  const statsRef = useRef<HTMLDivElement>(null);
-  const heroLineRef = useRef<HTMLSpanElement>(null);
-  const ctaRef = useRef<HTMLDivElement>(null);
-
-  const filtered =
-    activeFilter === "All"
-      ? projects
-      : projects.filter((p) => p.category === activeFilter);
-
-  useEffect(() => {
-    // Hero underline
-    if (heroLineRef.current) {
-      gsap.fromTo(
-        heroLineRef.current,
-        { scaleX: 0, transformOrigin: "left center" },
-        { scaleX: 1, duration: 1.1, ease: "power3.out", delay: 0.5 }
-      );
-    }
-
-    // Stats counter stagger
-    if (statsRef.current) {
-      gsap.fromTo(
-        statsRef.current.children,
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.75,
-          stagger: 0.15,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: statsRef.current,
-            start: "top 80%",
-            once: true,
-          },
-        }
-      );
-    }
-
-    // CTA section
-    if (ctaRef.current) {
-      gsap.fromTo(
-        ctaRef.current,
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ctaRef.current,
-            start: "top 82%",
-            once: true,
-          },
-        }
-      );
-    }
-
-    return () => ScrollTrigger.getAll().forEach((t) => t.kill());
-  }, []);
+  const startTouchDrag = () => {
+    const onMove = (e: TouchEvent) => getPercent(e.touches[0].clientX);
+    const onEnd = () => {
+      window.removeEventListener("touchmove", onMove);
+      window.removeEventListener("touchend", onEnd);
+    };
+    window.addEventListener("touchmove", onMove, { passive: false });
+    window.addEventListener("touchend", onEnd);
+  };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--surface)]">
-
-      {/* ── Hero ─────────────────────────────────────────────────────────────── */}
-      <section className="relative pt-36 pb-24 px-8 bg-signature-gradient text-white overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage:
-              "linear-gradient(var(--on-primary) 1px,transparent 1px),linear-gradient(90deg,var(--on-primary) 1px,transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-        <div className="max-w-5xl mx-auto relative z-10">
-          <motion.p
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-label-md text-[var(--tertiary-fixed-dim)] mb-4"
-          >
-            Our Work & Transformations
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="text-heading-lg leading-tight mb-2 relative inline-block"
-          >
-            From Vulnerability
-            <br />
-            <span className="text-[var(--tertiary-fixed-dim)]">
-              To Absolute Protection
-            </span>
-            <span
-              ref={heroLineRef}
-              className="absolute -bottom-2 left-0 h-[3px] w-full bg-[var(--tertiary-fixed-dim)] block rounded-full"
-            />
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-body-lg text-white/80 mt-8 max-w-2xl"
-          >
-            We don&apos;t just seal; we redefine architectural durability across
-            Chennai&apos;s skyline. Every project is a testament to engineering
-            precision.
-          </motion.p>
-        </div>
-        <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-white/5 blur-3xl pointer-events-none" />
-        <div className="absolute -left-12 bottom-0 w-64 h-64 rounded-full bg-[var(--tertiary-fixed-dim)]/10 blur-2xl pointer-events-none" />
-      </section>
-
-      {/* ── Stats Bar ────────────────────────────────────────────────────────── */}
-      <section className="py-12 px-8 bg-[var(--surface-container-high)]">
-        <div
-          ref={statsRef}
-          className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8"
-        >
-          {stats.map((s, i) => (
-            <div key={i} className="text-center">
-              <div className="text-display-lg font-heading font-bold text-[var(--primary)]">
-                {s.value}
+    <section className="py-24 px-6 md:px-12 bg-white">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col lg:flex-row items-center gap-16">
+          <div className="w-full lg:w-3/5">
+            <div
+              ref={containerRef}
+              className="relative rounded-[2rem] overflow-hidden shadow-[0_32px_64px_-16px_rgba(0,0,0,0.2)] aspect-[16/10] cursor-ew-resize select-none group"
+              onMouseDown={(e) => { getPercent(e.clientX); startDrag(); }}
+              onTouchStart={(e) => { getPercent(e.touches[0].clientX); startTouchDrag(); }}
+            >
+              {/* After image (base layer) */}
+              <div className="absolute inset-0">
+                <Image
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK37n0g105VVML9tO0BHSwGELVh1Xz6tvScU4rQ2zAxp0TLLiQenjYkQcZQk2bLbkUsQW-heG_GRlQNSmcRUQYuhsap_XfHz3GRYEwypdmFiqmt1B5jIsEryk-iirI04P_rp6yIX0YBKw7LaBF8sPLoGi1yLR9E4VIzKrptM0CGv7jr7jDVc185ThcsHiuqiZ4eP_uN82Y5kkpqdha3N2ofhhJPoBYREyNcb30601DkJv0yNGoDCtfTlwAt0cVec1B9Xq56XZj4XYf"
+                  alt="Finished white waterproofed terrace"
+                  fill
+                  className="object-cover"
+                />
               </div>
-              <div className="text-sm font-sans font-semibold text-[var(--on-surface-variant)] mt-1">
-                {s.label}
+
+              {/* Before image (clipped to left of slider) */}
+              <div
+                className="absolute inset-0 overflow-hidden"
+                style={{ clipPath: `inset(0 ${100 - sliderPos}% 0 0)` }}
+              >
+                <Image
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuARMd1eQmF8ylabGkjlVPiLH-fJwjgbrWz99FUq37AWj1X31bKvMNwryggVvsNlVZEmWHFivH1Pggsvcz5sm79jWl2xvtCW7-u2BRYVOSQ3flO0VRe8wsTQGLemoyHOTXQv-R5ggOz2Sccp5hnLvfylAh0sWVsyhM2qHZh681Sx8EaGuTreHNyP5rGyJ_ZMgocVoMbAWQFbPWJfMvxfuJG3auiSzgjHhZ770wZP_RwtIcN23pEAKOI1ETz8Skk7nqUALPqFKf4CYJnh"
+                  alt="Severely damaged concrete terrace"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+
+              {/* Slider handle */}
+              <div
+                className="absolute inset-y-0 w-[2px] bg-white/50 backdrop-blur-md flex items-center justify-center pointer-events-none"
+                style={{ left: `${sliderPos}%`, transform: "translateX(-50%)" }}
+              >
+                <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-2xl border-4 border-white/20 group-hover:scale-110 transition-transform">
+                  <span className="material-symbols-outlined text-[#001e40] text-3xl font-bold">unfold_more_double</span>
+                </div>
+              </div>
+
+              {/* Labels */}
+              <div className="absolute top-4 md:top-8 left-4 md:left-8 bg-black/40 backdrop-blur-md text-white px-3 py-1.5 md:px-5 md:py-2 rounded-full text-[10px] md:text-xs font-black tracking-widest uppercase border border-white/20 pointer-events-none">
+                PRE-INTERVENTION
+              </div>
+              <div className="absolute top-4 md:top-8 right-4 md:right-8 bg-[#001e40]/60 backdrop-blur-md text-white px-3 py-1.5 md:px-5 md:py-2 rounded-full text-[10px] md:text-xs font-black tracking-widest uppercase border border-white/20 pointer-events-none">
+                POST-INTERVENTION
               </div>
             </div>
+          </div>
+
+          <div className="w-full lg:w-2/5 space-y-10">
+            <div>
+              <h2 className="text-4xl font-extrabold text-[#001e40] tracking-tight mb-6 leading-tight">
+                The OMR Estate <br />Resurrection
+              </h2>
+              <p className="text-[#43474f] text-lg leading-relaxed mb-8 font-medium">
+                A showcase of technical excellence. This 4,500 sq.ft terrace was compromised by severe slab leakage. Our multi-stage SealRight system engineered a permanent, heat-reflective barrier.
+              </p>
+            </div>
+            <ul className="space-y-6">
+              {[
+                { title: "Absolute Sealing", desc: "Hydrostatic pressure resistant membrane." },
+                { title: "Thermal Shield", desc: "SRI > 105 top-coat reducing indoor temperature." },
+              ].map((item) => (
+                <li key={item.title} className="flex items-start gap-4">
+                  <div className="mt-1 bg-[#fabd00] rounded-full p-1.5 shadow-md flex-shrink-0">
+                    <span className="material-symbols-outlined text-[#261a00] text-sm block" style={{ fontVariationSettings: "'wght' 700" }}>done</span>
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-[#001e40]">{item.title}</h4>
+                    <p className="text-sm text-[#43474f]">{item.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+type FilterKey = "all" | "waterproofing" | "flooring";
+
+const galleryItems = [
+  {
+    src: "https://lh3.googleusercontent.com/aida-public/AB6AXuD5Ri3CiKkbyscZhMnRCTUfe9vUHKS3a0sPxi4kDzN93zvyxowBMFOxOI7mZWWIkjKvPZif_5s_BfBIzabhs2fV9qkartQi66gEBczm1HNJirCyk2kOG3sMxE9nVBdj1fH9XtVLw0ByALNSR2vQ4IEpoWFJXUBQ5alcp8QfFOi61RJ3VNBIjIJA12GYV_4LBeiwewcICd_Wj1m5kn6fuWlJUpxuP8qnWPa-74pHmbHxaAtWHvOUSmGj0GmqNAv3qj63YT7KSa1SjzCA",
+    alt: "Professional industrial basement waterproofing",
+    aspect: "aspect-video md:aspect-[4/5]",
+    category: "Basement Injection",
+    filter: "waterproofing" as FilterKey,
+    title: "Deep Foundation\nStructural Reinforcement",
+    large: true,
+  },
+  {
+    src: "https://lh3.googleusercontent.com/aida-public/AB6AXuCwTrbPQZG1MpcVem3-Mv-JWdHvbIOKIRR-Z0cpw1hjOSFJHvszLDQyGgWTUZ8fC_FfRxiOoLFtwU4L70lfVS4VMXywkuWSYZWw-pCbi-ENRd4A-t_S18DwvX_WImQZs_wC1ewSI_0eDgyBVDjMJXRk7cLBBAmBhMpRETd2xqeSzkoV59JJTsaQfnFVv9XMQ0BMrSDVs-DGGQfpeHSZv-39X8F_Cg814bMbAfRDT7DEysU90QRuoGSwfMc8reY2l3NHuq--OgZDvglR",
+    alt: "Glossy grey epoxy flooring",
+    aspect: "aspect-square",
+    category: "Industrial Epoxy",
+    filter: "flooring" as FilterKey,
+    title: "Pharma Cleanroom Floor",
+    large: false,
+  },
+  {
+    src: "https://lh3.googleusercontent.com/aida-public/AB6AXuCzusE3b62BQiP5dAu4ng9rHiEcnAzXiPsGo8ffBeVFrsQy7Ko46P-YIlrIHqoohZX6zSLN6B4dXQXdBI7tKbMbOo4b2ETc4104I_qs_S7Ub6_uYVLbvxovR4vGaNi0FmxhwfMscdMSpRGz7tKmZjhgicl6NSHuHuPAPEBJ9VEFIK8yoBqKon6XRFFYLiUBY0qp591RkZUvPVvplabYN0-WAm0xWNY9ShUOL2ukCIQZRN8HLkXRaso4dGJlI96xQ8IOsi8t5V5Savua",
+    alt: "Rooftop pool waterproofing",
+    aspect: "aspect-square",
+    category: "Hydraulic Sealing",
+    filter: "waterproofing" as FilterKey,
+    title: "Infinity Pool Protection",
+    large: false,
+  },
+  {
+    src: "https://lh3.googleusercontent.com/aida-public/AB6AXuAAkdcueOhi29njbvELl4FkiZ_UjcoU2IOav20glOppSVPulFO54CzisxKhPnrfDJxt66M_Hfr9knN0gX2QaMhhsqKTTFQQomaebAKbc1RK2HJE3FWMV3LJrDIlDzw69qZCVA0egR3wrSsvBOjHKvf92adu6fVMAaNlNuAZtlzHW1e9ArgGjTaRnOs4DCKmJx-h3OSInWi-ktTa1aMHN0hbfSHEz8z6oyvuMEAIdUPQ854PuDDAOrwtQ5CtupVWS2zCqg20t8ETafpk",
+    alt: "Apartment exterior waterproofing",
+    aspect: "aspect-video md:aspect-[4/5]",
+    category: "Façade Protection",
+    filter: "waterproofing" as FilterKey,
+    title: "High-Rise Residential\nVertical Sealing",
+    large: true,
+  },
+];
+
+const filters: { key: FilterKey; label: string }[] = [
+  { key: "all", label: "All Works" },
+  { key: "waterproofing", label: "Waterproofing" },
+  { key: "flooring", label: "Flooring" },
+];
+
+export const GallerySection = () => {
+  const [active, setActive] = useState<FilterKey>("all");
+
+  const visible = galleryItems.filter(
+    (item) => active === "all" || item.filter === active
+  );
+
+  return (
+    <section className="py-32 px-6 md:px-12 max-w-7xl mx-auto">
+      <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+        <div className="max-w-xl">
+          <div className="inline-flex items-center gap-2 mb-4">
+            <div className="h-px w-8 bg-[#fabd00]" />
+            <span className="text-xs font-black tracking-[0.3em] text-[#43474f] uppercase">PROJECT CATEGORIES</span>
+          </div>
+          <h2 className="text-5xl font-extrabold text-[#001e40] tracking-tighter">Technical Precision in Detail</h2>
+        </div>
+        <div className="flex flex-wrap gap-2 p-1.5 bg-[#edeeef] rounded-full">
+          {filters.map((f) => (
+            <button
+              key={f.key}
+              onClick={() => setActive(f.key)}
+              className={`px-8 py-3 rounded-full text-xs font-black uppercase tracking-widest transition-all ${
+                active === f.key
+                  ? "bg-[#001e40] text-white shadow-xl shadow-[#001e40]/20"
+                  : "text-[#43474f] hover:bg-[#e7e8e9]"
+              }`}
+            >
+              {f.label}
+            </button>
           ))}
         </div>
-      </section>
+      </div>
 
-      {/* ── Filter + Grid ─────────────────────────────────────────────────────── */}
-      <section className="py-24 px-8 bg-[var(--surface-container-low)]">
-        <div className="max-w-7xl mx-auto">
-
-          {/* Section heading */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            custom={0}
-            className="text-center max-w-3xl mx-auto mb-12"
-          >
-            <p className="text-label-md text-[var(--on-surface-variant)] mb-3">
-              Case Studies
-            </p>
-            <h2 className="text-heading-md text-[var(--primary)]">
-              Technical Excellence in Every Project
-            </h2>
-            <p className="text-body-lg text-[var(--on-surface-variant)]">
-              A showcase of precision waterproofing and structural restoration
-              across Chennai.
-            </p>
-          </motion.div>
-
-          {/* Filter Pills */}
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
-            {FILTERS.map((f) => (
-              <motion.button
-                key={f}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.96 }}
-                onClick={() => setActiveFilter(f)}
-                className={`px-5 py-2 rounded-full text-sm font-semibold font-sans transition-all duration-300 ${
-                  activeFilter === f
-                    ? "bg-[var(--primary)] text-white shadow-ambient"
-                    : "bg-[var(--surface-container-lowest)] text-[var(--on-surface-variant)] hover:bg-[var(--surface-container-high)]"
-                }`}
-              >
-                {f}
-              </motion.button>
-            ))}
-          </div>
-
-          {/* Project Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((project, i) => (
-                <motion.article
-                  key={project.id}
-                  variants={cardVariant}
-                  initial="hidden"
-                  animate="visible"
-                  exit="exit"
-                  custom={i}
-                  layout
-                  whileHover={{ y: -6 }}
-                  transition={{ type: "spring", stiffness: 280, damping: 22 }}
-                  className="bg-[var(--surface-container-lowest)] rounded-2xl overflow-hidden shadow-ambient border border-[var(--outline-variant)]/20 flex flex-col"
-                >
-                  {/* Card Header */}
-                  <div className="relative bg-signature-gradient p-8 overflow-hidden">
-                    <div className="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/5 blur-xl" />
-                    <span
-                      className={`inline-block px-3 py-1 rounded-full text-xs font-bold mb-4 ${project.tagColor}`}
-                    >
-                      {project.tag}
-                    </span>
-                    <h3 className="font-heading font-bold text-xl text-white mb-1">
-                      {project.title}
-                    </h3>
-                    <p className="text-white/70 text-sm">{project.subtitle}</p>
-
-                    {/* Meta chips */}
-                    <div className="flex gap-3 mt-4">
-                      <span className="bg-white/10 text-white/90 text-xs px-3 py-1 rounded-full">
-                        📐 {project.area}
-                      </span>
-                      <span className="bg-white/10 text-white/90 text-xs px-3 py-1 rounded-full">
-                        📅 {project.duration}
-                      </span>
-                      <span className="bg-white/10 text-white/90 text-xs px-3 py-1 rounded-full">
-                        🗓 {project.year}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Card Body */}
-                  <div className="p-8 flex flex-col flex-1">
-                    <p className="text-body-lg text-[var(--on-surface-variant)] mb-6 flex-1">
-                      {project.desc}
-                    </p>
-
-                    {/* Highlights */}
-                    <div className="space-y-3">
-                      {project.highlights.map((h, j) => (
-                        <div key={j} className="flex items-start gap-3">
-                          <span className="text-xl shrink-0">{h.icon}</span>
-                          <div>
-                            <span className="font-heading font-bold text-sm text-[var(--primary)]">
-                              {h.title}
-                            </span>
-                            <span className="text-sm text-[var(--on-surface-variant)] ml-2">
-                              — {h.desc}
-                            </span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Accent bar */}
-                    <div className="mt-6 h-1 w-full rounded-full bg-gradient-to-r from-[var(--tertiary-fixed-dim)] via-[var(--primary)] to-transparent opacity-40" />
-                  </div>
-                </motion.article>
-              ))}
-            </AnimatePresence>
-          </div>
-        </div>
-      </section>
-
-      {/* ── CTA Banner ────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-8 bg-[var(--surface)]">
-        <div ref={ctaRef} className="max-w-4xl mx-auto text-center">
-          <p className="text-label-md text-[var(--on-surface-variant)] mb-3">
-            Ready to Transform Your Property?
-          </p>
-          <h2 className="text-heading-md text-[var(--primary)] mb-4">
-            Structural leaks are progressive.
-          </h2>
-          <p className="text-body-lg text-[var(--on-surface-variant)] mb-10 max-w-2xl mx-auto">
-            Protect your investment with Chennai&apos;s most trusted sealing
-            specialists. Book a free site inspection today.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <motion.a
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.97 }}
-              href="tel:+919100000000"
-              className="inline-flex items-center gap-3 bg-[var(--tertiary-fixed-dim)] text-[var(--on-tertiary-fixed)] px-8 py-4 rounded-xl font-bold shadow-ambient hover:bg-yellow-400 transition-colors duration-300"
+      <AnimatePresence mode="popLayout">
+        <div className="columns-1 md:columns-2 gap-6">
+          {visible.map((item) => (
+            <motion.div
+              key={item.title}
+              layout
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.3 }}
+              className="break-inside-avoid mb-6 group relative overflow-hidden rounded-[2.5rem] bg-[#e7e8e9]"
             >
-              <span>📞</span> Call Our Expert
-            </motion.a>
-            <motion.a
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.97 }}
-              href="https://wa.me/919100000000"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-[var(--primary)] text-white px-8 py-4 rounded-xl font-bold shadow-ambient hover:bg-[var(--primary-container)] transition-colors duration-300"
-            >
-              <span>💬</span> WhatsApp Us
-            </motion.a>
-          </div>
+              <div className={`relative overflow-hidden ${item.aspect}`}>
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  fill
+                  className="object-cover transition-transform duration-1000 ease-out group-hover:scale-110"
+                />
+              </div>
+              <div className="absolute inset-0 bg-linear-to-t from-[#001e40]/90 via-[#001e40]/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-10">
+                <span className="text-[#fabd00] text-xs font-black tracking-widest mb-3 uppercase">{item.category}</span>
+                <h3 className={`text-white font-bold tracking-tight ${item.large ? "text-3xl" : "text-2xl"}`}>
+                  {item.title.split("\n").map((line, i) => (
+                    <React.Fragment key={i}>{line}{i < item.title.split("\n").length - 1 && <br />}</React.Fragment>
+                  ))}
+                </h3>
+                {item.large && (
+                  <button className="mt-6 flex items-center gap-2 text-white font-bold text-sm w-fit">
+                    View Project <span className="material-symbols-outlined">arrow_forward</span>
+                  </button>
+                )}
+              </div>
+            </motion.div>
+          ))}
         </div>
-      </section>
+      </AnimatePresence>
+    </section>
+  );
+};
 
-      {/* ── Footer ────────────────────────────────────────────────────────────── */}
-      <footer className="bg-[var(--primary)] text-white py-16 px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div>
-            <div className="font-heading font-bold text-2xl mb-3">SealRight</div>
-            <p className="text-white/70 text-sm leading-relaxed">
-              Chennai&apos;s premier technical waterproofing consultants.
-              Ensuring structural longevity through advanced polymer science.
-            </p>
-          </div>
-          <div>
-            <h4 className="font-heading font-bold mb-4">Our Expertise</h4>
-            <ul className="space-y-2 text-white/70 text-sm">
-              <li><a href="/services#waterproofing" className="hover:text-white transition-colors">Terrace Systems</a></li>
-              <li><a href="/services#grouting" className="hover:text-white transition-colors">Deep Injection</a></li>
-              <li><a href="/services#flooring" className="hover:text-white transition-colors">Industrial Epoxy</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-heading font-bold mb-4">Company</h4>
-            <ul className="space-y-2 text-white/70 text-sm">
-              <li><a href="/projects" className="hover:text-white transition-colors">Project Portfolio</a></li>
-              <li><a href="/about" className="hover:text-white transition-colors">The Team</a></li>
-              <li><a href="/contact" className="hover:text-white transition-colors">Contact</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-heading font-bold mb-4">Newsletter</h4>
-            <p className="text-white/70 text-sm mb-4">Get maintenance tips for your property.</p>
-            <div className="flex gap-2">
-              <input
-                type="email"
-                placeholder="your@email.com"
-                className="flex-1 bg-white/10 text-white placeholder-white/40 text-sm px-4 py-2 rounded-lg border border-white/20 focus:outline-none focus:border-[var(--tertiary-fixed-dim)]"
-              />
-              <button className="bg-[var(--tertiary-fixed-dim)] text-[var(--on-tertiary-fixed)] px-4 py-2 rounded-lg text-sm font-bold hover:bg-yellow-400 transition-colors">
-                →
-              </button>
-            </div>
-          </div>
-        </div>
-        <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/20 flex flex-col md:flex-row justify-between items-center gap-4 text-white/50 text-sm">
-          <span>© 2024 SEALRIGHT CHENNAI. ENGINEERED PROTECTION.</span>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms</a>
-          </div>
-        </div>
-      </footer>
+export const CTASection = () => (
+  <section className="py-32 px-6 md:px-12 bg-[#001e40] text-white relative overflow-hidden">
+    <div className="absolute -bottom-64 -left-64 w-[600px] h-[600px] bg-white/5 rounded-full blur-[100px] pointer-events-none" />
+    <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#fabd00]/10 rounded-full blur-[80px] -mr-48 -mt-48 pointer-events-none" />
+    <div className="max-w-4xl mx-auto text-center relative z-10">
+      <h2 className="text-5xl md:text-7xl font-extrabold tracking-tighter mb-10 leading-[1.1]">
+        Stop the damage <br />
+        <span className="text-[#fabd00] italic">before</span> it starts.
+      </h2>
+      <p className="text-xl md:text-2xl text-[#d5e3ff] mb-16 max-w-2xl mx-auto font-light opacity-90">
+        Structural leaks are progressive. Protect your investment with Chennai&apos;s most trusted sealing specialists.
+      </p>
+      <div className="flex flex-col sm:flex-row justify-center items-center gap-8">
+        <a
+          href="tel:+910000000000"
+          className="group flex items-center gap-4 bg-[#fabd00] text-[#261a00] px-12 py-5 rounded-full font-black text-lg hover:shadow-[0_20px_50px_rgba(250,189,0,0.3)] hover:-translate-y-2 transition-all"
+        >
+          <span className="material-symbols-outlined group-hover:rotate-12 transition-transform" style={{ fontVariationSettings: "'FILL' 1" }}>call</span>
+          Call Our Expert
+        </a>
+        <a
+          href="https://wa.me/910000000000"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-4 bg-white/10 backdrop-blur-md text-white border border-white/20 px-12 py-5 rounded-full font-black text-lg hover:bg-white hover:text-[#001e40] transition-all"
+        >
+          <span className="material-symbols-outlined">chat</span>
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+);
+
+export default function Projects() {
+  return (
+    <div className="bg-[#f8f9fa] text-[#191c1d] selection:bg-[#fabd00] selection:text-[#261a00] min-h-screen">
+      <main>
+        <HeroSection />
+        <BeforeAfterSection />
+        <GallerySection />
+        <CTASection />
+      </main>
+      <FooterSection />
     </div>
   );
 }
