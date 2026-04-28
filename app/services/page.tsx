@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Services from "../components/Services";
+import FooterSection from "../components/Homepage/sections/FooterSection";
 
 export const metadata: Metadata = {
   title: "Our Services | SealRight Waterproofing Chennai",
@@ -11,6 +12,7 @@ export default function ServicesPage() {
   return (
     <main className="min-h-screen">
       <Services />
+      <FooterSection />
     </main>
   );
 }

@@ -4,562 +4,379 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Image from "next/image";
 
 gsap.registerPlugin(ScrollTrigger);
-
-// ─── Data ────────────────────────────────────────────────────────────────────
-
-const primaryServices = [
-  {
-    id: "waterproofing",
-    icon: "🛡️",
-    title: "Waterproofing Solutions",
-    desc: "Complete moisture management for critical areas using military-grade membranes and nanotechnology coatings.",
-    cta: "View Technical Systems",
-    bg: "from-[var(--primary)] to-[var(--primary-container)]",
-  },
-  {
-    id: "grouting",
-    icon: "🔩",
-    title: "Structural Grouting",
-    desc: "High-tensile reinforcement for weakened structural elements using specialized micro-concrete polymers. Structural recovery without the need for extensive demolition or reconstruction.",
-    cta: "Explore System",
-    bg: "from-[#001e40] to-[#003870]",
-  },
-  {
-    id: "facade",
-    icon: "🏛️",
-    title: "Facade Restoration",
-    desc: "Rejuvenating aged architecture through deep structural cleaning and protective aesthetic coatings that last decades.",
-    cta: "Explore System",
-    bg: "from-[#001a38] to-[#003060]",
-  },
-  {
-    id: "flooring",
-    icon: "🏭",
-    title: "Industrial Flooring",
-    desc: "Heavy-duty epoxy and PU flooring solutions designed for logistics hubs and pharmaceutical manufacturing plants.",
-    cta: "Explore System",
-    bg: "from-[#001e40] to-[#00254d]",
-  },
-];
-
-const membraneFeatures = [
-  {
-    icon: "🔬",
-    title: "Crystalline Growth Tech",
-    desc: "Closes micro-pores from the inside out.",
-  },
-  {
-    icon: "🌊",
-    title: "PU Elastomeric Layers",
-    desc: "Flexes with building thermal movement.",
-  },
-  {
-    icon: "⚡",
-    title: "7-Layer Application",
-    desc: "An impenetrable barrier against hydrostatic pressure.",
-  },
-  {
-    icon: "🛡️",
-    title: "Concrete Matrix Bond",
-    desc: "Protection integrated into the concrete itself.",
-  },
-];
-
-const repairServices = [
-  {
-    icon: "🏗️",
-    title: "Column Jacketing",
-    desc: "Restoring compressive strength to vertical supports using advanced carbon-fiber wrapping.",
-  },
-  {
-    icon: "💉",
-    title: "Crack Injection",
-    desc: "High-pressure structural epoxy sealing that eliminates cracks permanently.",
-  },
-  {
-    icon: "🔧",
-    title: "Epoxy Resin Injections",
-    desc: "Restore load-bearing capacity to structures compromised by age or environmental stress.",
-  },
-];
 
 // ─── Animation Variants ───────────────────────────────────────────────────────
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
+  hidden: { opacity: 0, y: 30 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
-
-const fadeLeft = {
-  hidden: { opacity: 0, x: -40 },
-  visible: (i: number) => ({
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.7, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.8, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] },
   }),
 };
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function Services() {
-  const heroLineRef = useRef<HTMLSpanElement>(null);
-  const serviceCardsRef = useRef<HTMLDivElement>(null);
-  const membraneRef = useRef<HTMLDivElement>(null);
-  const repairRef = useRef<HTMLDivElement>(null);
-  const diagnosticRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Animated underline on hero headline
-    if (heroLineRef.current) {
-      gsap.fromTo(
-        heroLineRef.current,
-        { scaleX: 0, transformOrigin: "left center" },
-        {
-          scaleX: 1,
-          duration: 1.1,
-          ease: "power3.out",
-          delay: 0.6,
-          scrollTrigger: {
-            trigger: heroLineRef.current,
-            start: "top 85%",
-            once: true,
-          },
-        }
-      );
-    }
+    const ctx = gsap.context(() => {
+      // Parallax effect for hero image
+      gsap.to(".hero-image", {
+        yPercent: 20,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".hero-section",
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
 
-    // Stagger service cards
-    if (serviceCardsRef.current) {
-      gsap.fromTo(
-        serviceCardsRef.current.children,
-        { opacity: 0, y: 50, scale: 0.96 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.75,
-          stagger: 0.15,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: serviceCardsRef.current,
-            start: "top 78%",
-            once: true,
-          },
-        }
-      );
-    }
+      // Staggered entrance for bento grid cards
+      gsap.from(".bento-card", {
+        opacity: 0,
+        y: 40,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".bento-grid",
+          start: "top 80%",
+          once: true,
+        },
+      });
 
-    // Membrane feature chips
-    if (membraneRef.current) {
-      gsap.fromTo(
-        membraneRef.current.children,
-        { opacity: 0, scale: 0.9 },
-        {
-          opacity: 1,
-          scale: 1,
-          duration: 0.6,
-          stagger: 0.12,
-          ease: "back.out(1.4)",
-          scrollTrigger: {
-            trigger: membraneRef.current,
-            start: "top 80%",
-            once: true,
-          },
-        }
-      );
-    }
-
-    // Repair service list
-    if (repairRef.current) {
-      gsap.fromTo(
-        repairRef.current.children,
-        { opacity: 0, x: -30 },
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.7,
-          stagger: 0.18,
+      // Deep dive section animations
+      const sections = gsap.utils.toArray(".deep-dive-section") as HTMLElement[];
+      sections.forEach((section) => {
+        gsap.from(section.querySelector(".number-bg"), {
+          opacity: 0,
+          scale: 0.8,
+          duration: 1.2,
           ease: "power2.out",
           scrollTrigger: {
-            trigger: repairRef.current,
-            start: "top 80%",
+            trigger: section,
+            start: "top 70%",
             once: true,
           },
-        }
-      );
-    }
-
-    // Diagnostic CTA pulse ring
-    if (diagnosticRef.current) {
-      gsap.fromTo(
-        diagnosticRef.current,
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.9,
+        });
+        
+        gsap.from(section.querySelector(".deep-dive-content"), {
+          opacity: 0,
+          x: section.classList.contains("reverse") ? 50 : -50,
+          duration: 1,
           ease: "power3.out",
           scrollTrigger: {
-            trigger: diagnosticRef.current,
-            start: "top 82%",
+            trigger: section,
+            start: "top 60%",
             once: true,
           },
-        }
-      );
-    }
+        });
 
-    return () => {
-      ScrollTrigger.getAll().forEach((t) => t.kill());
-    };
+        gsap.from(section.querySelector(".deep-dive-image"), {
+          opacity: 0,
+          scale: 0.95,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: section,
+            start: "top 60%",
+            once: true,
+          },
+        });
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--surface)]">
-
-      {/* ── Hero Banner ──────────────────────────────────────────────────────── */}
-      <section className="relative pt-36 pb-24 px-8 bg-signature-gradient text-white overflow-hidden">
-        {/* Decorative grid */}
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage:
-              "linear-gradient(var(--on-primary) 1px,transparent 1px),linear-gradient(90deg,var(--on-primary) 1px,transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-
-        <div className="max-w-5xl mx-auto relative z-10">
-          <motion.p
-            initial={{ opacity: 0, y: -10 }}
+    <div ref={containerRef} className="bg-white overflow-hidden">
+      {/* Section 1: Hero Header */}
+      <header className="relative hero-section h-[70vh] md:h-[80vh] flex items-center overflow-hidden bg-[#001e40]">
+        <div className="absolute inset-0 z-0">
+          <Image
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCf6UIrI1U4TJrqv-h5Qi3hJhDfCuglKN28pDV-B1BglQ0zmaVx4boiyzzJ0X7j24-qzCNAjf-ArvMaFnVXACPKlRsxZpopWDoBiWE2cCI2v0z_nivq6KNQ9hlto73kAokujA9V3uD-5laCEl3femAbQgiQMyiMqBFYGlLx1aFGE34Ky3zhIx1nk76At_PlKjFuJhCERyDHP3IZ70QKrGnn8-1HcV_g7lzqxvYfopsud8UDcf4WgaZHXwc2N2eeg1qODZu5vplKeQ89"
+            alt="Hero Background"
+            fill
+            className="object-cover opacity-40 mix-blend-overlay hero-image"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-transparent to-primary"></div>
+        </div>
+        
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12 w-full">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-label-md text-[var(--tertiary-fixed-dim)] mb-4"
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="flex flex-col items-start"
           >
-            Our Expertise
-          </motion.p>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="text-heading-lg leading-tight mb-2 relative inline-block"
-          >
-            Engineering-Grade
-            <br />
-            <span className="text-[var(--tertiary-fixed-dim)]">
-              Protection Systems
+            <span className="bg-yellow-500/10 text-yellow-500 text-[10px] font-bold tracking-[0.3em] mb-6 uppercase px-3 py-1 rounded-full border border-yellow-500/20">
+              OUR EXPERTISE
             </span>
-            <span
-              ref={heroLineRef}
-              className="absolute -bottom-2 left-0 h-[3px] w-full bg-[var(--tertiary-fixed-dim)] block rounded-full"
-            />
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-body-lg text-white/80 mt-8 max-w-2xl"
-          >
-            Precision engineering and advanced material science to safeguard
-            your structural assets against Chennai&apos;s extreme weather.
-          </motion.p>
+            <h1 className="text-6xl md:text-8xl font-extrabold text-white tracking-tighter mb-8 leading-[1]">
+              Comprehensive <br />
+              <span className="text-yellow-500">Protection</span>
+            </h1>
+            <p className="text-xl md:text-2xl text-blue-100/70 max-w-2xl font-normal leading-relaxed">
+              Precision engineering and advanced material science to safeguard your structural assets against Chennai&apos;s extreme weather.
+            </p>
+          </motion.div>
         </div>
+      </header>
 
-        {/* Accent orb */}
-        <div className="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-white/5 blur-3xl pointer-events-none" />
-        <div className="absolute -left-12 bottom-0 w-64 h-64 rounded-full bg-[var(--tertiary-fixed-dim)]/10 blur-2xl pointer-events-none" />
-      </section>
-
-      {/* ── Primary Services Grid ─────────────────────────────────────────────── */}
-      <section className="py-24 px-8 bg-[var(--surface-container-low)]">
+      {/* Section 2: Services Bento Grid */}
+      <section className="py-24 bg-white px-6 md:px-12 -mt-16 relative z-10">
         <div className="max-w-7xl mx-auto">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            custom={0}
-            className="text-center max-w-3xl mx-auto mb-16"
-          >
-            <p className="text-label-md text-[var(--on-surface-variant)] mb-3">
-              What We Do
-            </p>
-            <h2 className="text-heading-md text-[var(--primary)]">
-              Comprehensive Service Portfolio
-            </h2>
-            <p className="text-body-lg text-[var(--on-surface-variant)]">
-              From critical moisture management to full structural rehabilitation
-              — every service is backed by 25+ years of engineering expertise.
-            </p>
-          </motion.div>
-
-          <div
-            ref={serviceCardsRef}
-            className="grid grid-cols-1 md:grid-cols-2 gap-6"
-          >
-            {primaryServices.map((service, i) => (
-              <motion.div
-                key={service.id}
-                whileHover={{ y: -6, scale: 1.01 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                className={`bg-gradient-to-br ${service.bg} text-white p-8 rounded-2xl shadow-ambient relative overflow-hidden group cursor-pointer`}
-              >
-                {/* Shimmer on hover */}
-                <div className="absolute inset-0 bg-white/0 group-hover:bg-white/5 transition-colors duration-500 rounded-2xl" />
-
-                <div className="text-4xl mb-5">{service.icon}</div>
-                <h3 className="font-heading font-bold text-xl mb-3">
-                  {service.title}
-                </h3>
-                <p className="text-white/80 text-sm leading-relaxed mb-6">
-                  {service.desc}
-                </p>
-                <a
-                  href={`#${service.id}`}
-                  className="inline-flex items-center gap-2 text-[var(--tertiary-fixed-dim)] font-semibold text-sm hover:gap-3 transition-all duration-300"
-                >
-                  {service.cta}
-                  <span className="text-lg">→</span>
-                </a>
-
-                {/* Card number */}
-                <div className="absolute top-6 right-8 text-white/10 font-heading font-bold text-7xl select-none">
-                  {String(i + 1).padStart(2, "0")}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 bento-grid">
+            
+            {/* Waterproofing Solutions - Large Card */}
+            <div className="md:col-span-8 group relative overflow-hidden rounded-[2.5rem] bg-surface-container-low p-10 md:p-14 transition-all hover:shadow-ambient service-card-hover border border-white bento-card">
+              <div className="relative z-10 flex flex-col h-full">
+                <div className="mb-8 bg-white w-20 h-20 flex items-center justify-center rounded-2xl shadow-sm">
+                   <span className="material-symbols-outlined text-5xl text-primary">water_damage</span>
                 </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+                <h3 className="text-3xl font-extrabold text-primary mb-4">Waterproofing Solutions</h3>
+                <p className="text-slate-600 max-w-md leading-relaxed text-lg mb-8">
+                  Complete moisture management for critical areas using military-grade membranes and nanotechnology coatings.
+                </p>
+                <a className="mt-auto inline-flex items-center text-primary font-bold hover:gap-3 transition-all group/link" href="#waterproofing">
+                  View Technical Systems 
+                  <span className="material-symbols-outlined ml-2 transition-transform group-hover/link:translate-x-1">arrow_forward</span>
+                </a>
+              </div>
+              <div className="absolute right-0 bottom-0 w-1/2 h-full hidden lg:block overflow-hidden">
+                <Image 
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBMWHOJt66ISv1XRNEMFdd6ZAT9Dn1fYAGDholZ3-zeYIrRRM6yPcfaSFqgFBAFeb-fas98wkpX3qhPfEhrP3tUw8DpM5DquZ4Pf0T5_zgXtIok6ktwxfff0iWWc60OxJ-xtJK9a0s5fYYBkseQl_Kekl1FA4tTJXrQF0hvndh9qRTZ3pHGqlSPsKq3gutb8ItU8Yg4lNTO6LYsZfrTWhmoR_iO5m63EaPTXX6Ne6rh2e-Et87u1qowV9-L_hnJIUFq7yI43rCeNal"
+                  alt="Waterproofing"
+                  fill
+                  className="object-cover service-image transition-transform duration-700"
+                />
+              </div>
+            </div>
 
-      {/* ── Advanced Membrane Systems ─────────────────────────────────────────── */}
-      <section id="waterproofing" className="py-24 px-8 bg-[var(--surface)]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
-          {/* Left — copy */}
-          <motion.div
-            variants={fadeLeft}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            custom={0}
-          >
-            <p className="text-label-md text-[var(--on-surface-variant)] mb-3">
-              Proprietary Technology
-            </p>
-            <h2 className="text-heading-md text-[var(--primary)]">
-              Advanced Membrane Systems
-            </h2>
-            <p className="text-body-lg text-[var(--on-surface-variant)] mb-8">
-              Our proprietary 7-layer application process creates an
-              impenetrable barrier against hydrostatic pressure. We don&apos;t
-              just coat surfaces; we integrate a protective shield into the
-              concrete matrix.
-            </p>
-
-            <motion.a
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              href="#contact"
-              className="inline-block bg-[var(--primary)] text-white px-8 py-4 rounded-xl font-semibold shadow-ambient hover:bg-[var(--primary-container)] transition-colors duration-300"
-            >
-              Request a Demo
-            </motion.a>
-          </motion.div>
-
-          {/* Right — feature chips */}
-          <div
-            ref={membraneRef}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-5"
-          >
-            {membraneFeatures.map((f, i) => (
-              <div
-                key={i}
-                className="bg-[var(--surface-container-lowest)] p-6 rounded-xl border border-[var(--outline-variant)]/30 shadow-ambient"
-              >
-                <div className="text-3xl mb-3">{f.icon}</div>
-                <h4 className="font-heading font-bold text-base text-[var(--primary)] mb-2">
-                  {f.title}
-                </h4>
-                <p className="text-sm text-[var(--on-surface-variant)] leading-relaxed">
-                  {f.desc}
+            {/* Structural Grouting - Dark Card */}
+            <div className="md:col-span-4 bg-primary text-white p-10 md:p-12 rounded-[2.5rem] flex flex-col justify-between shadow-ambient hover:shadow-premium-hover transition-all bento-card">
+              <div>
+                <span className="material-symbols-outlined text-5xl text-yellow-500 mb-8">architecture</span>
+                <h3 className="text-2xl font-bold mb-4">Structural Grouting</h3>
+                <p className="text-blue-100/70 leading-relaxed">
+                  High-tensile reinforcement for weakened structural elements using specialized micro-concrete polymers.
                 </p>
               </div>
-            ))}
+              <div className="mt-12 pt-8 border-t border-white/10">
+                <span className="text-[10px] font-bold tracking-[0.2em] block mb-3 uppercase text-yellow-500">ADVANTAGE</span>
+                <p className="text-sm font-medium leading-relaxed">Structural recovery without the need for extensive demolition or reconstruction.</p>
+              </div>
+            </div>
+
+            {/* Facade Restoration - Small Card */}
+            <div className="md:col-span-5 bg-surface-container-low p-10 rounded-[2.5rem] flex flex-col justify-between border border-white group service-card-hover bento-card">
+              <div>
+                <div className="mb-8 bg-white w-16 h-16 flex items-center justify-center rounded-2xl shadow-sm">
+                  <span className="material-symbols-outlined text-5xl text-primary">home_repair_service</span>
+                </div>
+                <h3 className="text-2xl font-bold text-primary mb-4">Facade Restoration</h3>
+                <p className="text-slate-600 leading-relaxed mb-8">
+                  Rejuvenating aged architecture through deep structural cleaning and protective aesthetic coatings.
+                </p>
+              </div>
+              <div className="rounded-2xl overflow-hidden h-48 relative">
+                <Image 
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6RsSY85z4DpdEET_CW3od_WFo-oMMXQmLE40Ki6bv04fphN29mHBgMabg953Kpmq2V9C5HqzqfJTUrhieyKKF7uuWc1XEnFWfMsKFxSlPm6S59QPXAh1lLJPaDPmBwhR_vLs2m9lEtw5eQzMyD162NO8Bmd1NZgjJp_vLSU4IB5N8OArsVU-XIWzziQcrVnUnL84OsEBnC-mh4XPovpqIW93TbffGVIZVRmn2WOC22X_TVS0m-2QIEbRBgyVJOK3o_LqITkQ6BM6I"
+                  alt="Facade Restoration"
+                  fill
+                  className="object-cover service-image transition-transform duration-700"
+                />
+              </div>
+            </div>
+
+            {/* Industrial Flooring - Wide Card */}
+            <div className="md:col-span-7 bg-white p-10 md:p-14 rounded-[2.5rem] shadow-ambient flex flex-col md:flex-row gap-10 items-center hover:shadow-premium-hover transition-all border border-slate-100 bento-card">
+              <div className="flex-1">
+                <span className="material-symbols-outlined text-5xl text-primary mb-8">format_paint</span>
+                <h3 className="text-2xl font-bold text-primary mb-4">Industrial Flooring</h3>
+                <p className="text-slate-600 leading-relaxed mb-6">
+                  Heavy-duty epoxy and PU flooring solutions designed for logistics hubs and pharmaceutical manufacturing plants.
+                </p>
+                <div className="flex gap-4">
+                  <span className="bg-blue-50 text-primary text-[10px] px-3 py-1 rounded-full font-bold uppercase">Anti-Skid</span>
+                  <span className="bg-blue-50 text-primary text-[10px] px-3 py-1 rounded-full font-bold uppercase">Chemical Resistant</span>
+                </div>
+              </div>
+              <div className="w-full md:w-56 h-56 rounded-3xl overflow-hidden flex-shrink-0 shadow-lg relative">
+                <Image 
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDM6Y5C9eQCPGot7Iga5v-81WlF7Ljzqttj_oBV9ccuQAjV17z21WYz3vMr8L75LY09rCCi6MFYQ2CDZhWPjMwBM7LQRK_o41_FJB0zSVEJGfa1ya4zNjc5H9qq_0mwxOzejZGNiKWRqoN0M4-DKsj8WKkXhH5UCdZpJ8EXdvYpnrutxNtYrGx9PQiNsWNkcRUc0BuXEOrYQEolWjeGL3jvO9U11lKlzEzubV3bDiPr60Iqb6aMcO_6i9kIKohlusEoB1GxQH5MHeeI"
+                  alt="Industrial Flooring"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* ── Structural Integrity Repair ───────────────────────────────────────── */}
-      <section className="py-24 px-8 bg-[var(--surface-container-low)]">
-        <div className="max-w-7xl mx-auto">
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            custom={0}
-            className="max-w-3xl mx-auto text-center mb-16"
-          >
-            <p className="text-label-md text-[var(--on-surface-variant)] mb-3">
-              Structural Repair
-            </p>
-            <h2 className="text-heading-md text-[var(--primary)]">
-              Structural Integrity Repair
-            </h2>
-            <p className="text-body-lg text-[var(--on-surface-variant)]">
-              Utilizing advanced carbon-fiber wrapping and epoxy resin
-              injections, we restore load-bearing capacity to structures
-              compromised by age or environmental stress.
-            </p>
-          </motion.div>
+      {/* Section 3: Deep Dive */}
+      <section className="py-32 space-y-48 overflow-hidden bg-slate-50/50">
+        
+        {/* 01: Advanced Membrane Systems */}
+        <div className="max-w-7xl mx-auto px-6 md:px-12 relative deep-dive-section" id="waterproofing">
+          <div className="number-bg -top-12 -left-6">01</div>
+          <div className="flex flex-col md:flex-row gap-20 items-center relative z-10">
+            <div className="w-full md:w-1/2 relative deep-dive-image">
+              <div className="rounded-[3rem] overflow-hidden shadow-ambient group">
+                <Image 
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWF6eULouk2KWXRqEc_UR4UQgz84PB2gxAdWyhi237P7d1bXcx959xsO5BOYMmhPFs3WQ3Z8zLctxuTV6QC37aWWqytvEBY3SliBQFIcOdUCrXmnkToh5_TyORBEmAgkcyIZfTiPMrJvQiOMVVdNz86jNLADP82p2kBh-3arulkROI4qOxLv5qXpOI8hh8A3TETtReZWASK44fY8g9O4fyYWfJni481CFqveAu0ZJX7__hJqNfrEfzHjU0Zkux7hpuhS7h7CpwNrda"
+                  alt="Advanced Membrane Systems"
+                  width={600}
+                  height={800}
+                  className="w-full h-[600px] object-cover transition-transform duration-1000 group-hover:scale-110"
+                />
+              </div>
+            </div>
+            <div className="w-full md:w-1/2 deep-dive-content">
+              <h2 className="text-4xl md:text-5xl font-extrabold text-primary mb-8 leading-tight">Advanced Membrane Systems</h2>
+              <p className="text-lg text-slate-600 leading-relaxed mb-10">
+                Our proprietary 7-layer application process creates an impenetrable barrier against hydrostatic pressure. We don&apos;t just coat surfaces; we integrate a protective shield into the concrete matrix.
+              </p>
+              <div className="space-y-6 mb-12">
+                <div className="flex items-start gap-4">
+                  <span className="material-symbols-outlined text-yellow-500 mt-1" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
+                  <div>
+                    <h4 className="font-bold text-primary text-lg">Crystalline Growth Tech</h4>
+                    <p className="text-sm text-slate-500">Closes micro-pores from the inside out.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                  <span className="material-symbols-outlined text-yellow-500 mt-1" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
+                  <div>
+                    <h4 className="font-bold text-primary text-lg">PU Elastomeric Layers</h4>
+                    <p className="text-sm text-slate-500">Flexes with building thermal movement.</p>
+                  </div>
+                </div>
+              </div>
+              <button className="bg-primary text-white px-10 py-4 rounded-2xl font-bold shadow-lg hover:shadow-primary/20 transition-all">
+                Download Specifications
+              </button>
+            </div>
+          </div>
+        </div>
 
-          <div ref={repairRef} className="max-w-4xl mx-auto flex flex-col gap-6">
-            {repairServices.map((s, i) => (
-              <div
-                key={i}
-                className="flex items-start gap-6 bg-[var(--surface-container-lowest)] p-8 rounded-2xl shadow-ambient border border-[var(--outline-variant)]/20"
-              >
-                <div className="text-4xl shrink-0">{s.icon}</div>
-                <div>
-                  <h4 className="font-heading font-bold text-lg text-[var(--primary)] mb-2">
-                    {s.title}
-                  </h4>
-                  <p className="text-body-lg text-[var(--on-surface-variant)]">
-                    {s.desc}
+        {/* 02: Structural Integrity Repair */}
+        <div className="relative bg-white py-32 border-y border-slate-100 deep-dive-section reverse">
+          <div className="max-w-7xl mx-auto px-6 md:px-12 relative">
+            <div className="number-bg -top-12 -right-6 text-right">02</div>
+            <div className="flex flex-col md:flex-row-reverse gap-20 items-center relative z-10">
+              <div className="w-full md:w-1/2 deep-dive-image">
+                <div className="rounded-[3rem] overflow-hidden shadow-ambient group">
+                  <Image 
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuB278I3xORe-xbR7yLjMJHQWQCwFYEg8jQg52cVARc-yd9MYIeDuah0oZiWu_da6qSfIHLnot4HzpPeTcjjd4uPbK8ya1IYGqqjjIMG72hOYpcrkLM5wdLYMe3SKiWdce6tIj5b4aSJEKiCjmmZtdVuWq47vsMFwhmUJeI0x3pE4rZfRK1CVQbY4zVQ-3JkjTAaoTdudz_GDh0xzgnlDQRvOYTrQa26SKKI2g08Ryav5opeFzrb45oPHNM_8P9T9m5_HDer09Rim0rh"
+                    alt="Structural Repair"
+                    width={600}
+                    height={800}
+                    className="w-full h-[600px] object-cover transition-transform duration-1000 group-hover:scale-110"
+                  />
+                </div>
+              </div>
+              <div className="w-full md:w-1/2 deep-dive-content">
+                <h2 className="text-4xl md:text-5xl font-extrabold text-primary mb-8 leading-tight">Structural Integrity Repair</h2>
+                <p className="text-lg text-slate-600 leading-relaxed mb-10">
+                  Utilizing advanced carbon-fiber wrapping and epoxy resin injections, we restore load-bearing capacity to structures compromised by age or environmental stress.
+                </p>
+                <div className="grid grid-cols-2 gap-6 mb-12">
+                  <div className="bg-slate-50 p-6 rounded-3xl border border-slate-100">
+                    <h4 className="font-bold text-primary mb-2">Column Jacketing</h4>
+                    <p className="text-xs text-slate-500">Restoring compressive strength to vertical supports.</p>
+                  </div>
+                  <div className="bg-slate-50 p-6 rounded-3xl border border-slate-100">
+                    <h4 className="font-bold text-primary mb-2">Crack Injection</h4>
+                    <p className="text-xs text-slate-500">High-pressure structural epoxy sealing.</p>
+                  </div>
+                </div>
+                <button className="border-2 border-primary text-primary px-10 py-4 rounded-2xl font-bold hover:bg-primary hover:text-white transition-all">
+                  Learn Case Studies
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 03: Total Property Restoration */}
+        <div className="max-w-7xl mx-auto px-6 md:px-12 relative deep-dive-section">
+          <div className="number-bg -top-12 -left-6">03</div>
+          <div className="flex flex-col md:flex-row gap-20 items-center relative z-10">
+            <div className="w-full md:w-1/2 relative deep-dive-image">
+              <div className="rounded-[3rem] overflow-hidden shadow-ambient group">
+                <Image 
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBteXX6qSXc6T71Jmo0_J7-tlvuDzYLK1H7yZIG0c8KCW6fXiBeeMzNqEnT2GiWi5EZnafbFXRYI-bGRLGYNpY0mWpQGGrAPpORAQqSMzjWcNoaY1hatDRf7_kT93Wlf5_sEiVp8858Vg04Uch0h7P5-NQRAidfoupzdMmDEGUMh6w92o2jrKOzTCEIorLir3djd5YS5q2g0FO2UsxlYYTNUgNz-Xv7MKHi84Q2ZNb8egC3AsIYWFUlg2jdkRuI_WMWhPC3gJcZbobb"
+                  alt="Property Restoration"
+                  width={600}
+                  height={800}
+                  className="w-full h-[600px] object-cover transition-transform duration-1000 group-hover:scale-110"
+                />
+              </div>
+            </div>
+            <div className="w-full md:w-1/2 deep-dive-content">
+              <h2 className="text-4xl md:text-5xl font-extrabold text-primary mb-8 leading-tight">Total Property Restoration</h2>
+              <p className="text-lg text-slate-600 leading-relaxed mb-10">
+                Our holistic approach combines structural fortification with high-performance aesthetic finishes to extend building lifespan by decades.
+              </p>
+              <div className="p-8 bg-primary text-white rounded-[2rem] shadow-xl relative overflow-hidden">
+                <div className="relative z-10">
+                  <div className="flex items-center gap-4 mb-4">
+                    <span className="material-symbols-outlined text-yellow-500 text-4xl">verified</span>
+                    <span className="text-xl font-bold">The SealRight Audit™</span>
+                  </div>
+                  <p className="text-blue-100/80 italic leading-relaxed">
+                    &quot;A comprehensive diagnostic protocol using thermal imaging and moisture mapping to identify structural vulnerabilities before they manifest.&quot;
                   </p>
                 </div>
-                {/* Accent bar */}
-                <div className="ml-auto shrink-0 w-1 self-stretch rounded-full bg-gradient-to-b from-[var(--tertiary-fixed-dim)] to-transparent opacity-60" />
+                <div className="absolute -right-10 -bottom-10 w-32 h-32 bg-yellow-500/10 rounded-full blur-2xl"></div>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Total Property Restoration ────────────────────────────────────────── */}
-      <section className="py-24 px-8 bg-[var(--surface)] overflow-hidden">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-
-          {/* Holistic restoration card */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            custom={0}
-            className="relative bg-signature-gradient text-white p-10 rounded-3xl shadow-ambient overflow-hidden"
-          >
-            <div className="absolute top-0 right-0 w-48 h-48 rounded-full bg-white/5 blur-2xl" />
-            <p className="text-label-md text-[var(--tertiary-fixed-dim)] mb-3">
-              Holistic Approach
-            </p>
-            <h3 className="font-heading font-bold text-2xl mb-4">
-              Total Property Restoration
-            </h3>
-            <p className="text-white/80 leading-relaxed text-sm mb-6">
-              Our holistic approach combines structural fortification with
-              high-performance aesthetic finishes to extend building lifespan by
-              decades.
-            </p>
-            <blockquote className="border-l-2 border-[var(--tertiary-fixed-dim)] pl-4 italic text-white/70 text-sm">
-              &ldquo;A comprehensive diagnostic protocol using thermal imaging
-              and moisture mapping to identify structural vulnerabilities before
-              they manifest.&rdquo;
-            </blockquote>
-          </motion.div>
-
-          {/* Diagnostic CTA */}
-          <motion.div
-            ref={diagnosticRef}
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            custom={1}
-          >
-            <p className="text-label-md text-[var(--on-surface-variant)] mb-3">
-              Early Detection
-            </p>
-            <h3 className="font-heading font-bold text-2xl text-[var(--primary)] mb-4">
-              Schedule Your Diagnostic Inspection
-            </h3>
-            <p className="text-body-lg text-[var(--on-surface-variant)] mb-8">
-              Early detection saves millions in structural damages. Book a
-              professional diagnostic inspection with thermal imaging and
-              moisture mapping today.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <motion.a
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.97 }}
-                href="tel:+919100000000"
-                className="inline-flex items-center gap-3 bg-[var(--tertiary-fixed-dim)] text-[var(--on-tertiary-fixed)] px-8 py-4 rounded-xl font-bold shadow-ambient hover:bg-yellow-400 transition-colors duration-300"
-              >
-                <span>📞</span> Call Now
-              </motion.a>
-              <motion.a
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.97 }}
-                href="https://wa.me/919100000000"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-[var(--primary)] text-white px-8 py-4 rounded-xl font-bold shadow-ambient hover:bg-[var(--primary-container)] transition-colors duration-300"
-              >
-                <span>💬</span> WhatsApp
-              </motion.a>
             </div>
-          </motion.div>
+          </div>
         </div>
+
       </section>
 
-      {/* ── Footer ───────────────────────────────────────────────────────────── */}
-      <footer className="bg-[var(--primary)] text-white py-16 px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div>
-            <div className="font-heading font-bold text-2xl mb-3">SealRight</div>
-            <p className="text-white/70 text-sm leading-relaxed">
-              Chennai&apos;s authority in waterproofing engineering and
-              structural health restoration. Building reliability since 2012.
-            </p>
-          </div>
-          <div>
-            <h4 className="font-heading font-bold mb-4">Solutions</h4>
-            <ul className="space-y-2 text-white/70 text-sm">
-              <li><a href="#waterproofing" className="hover:text-white transition-colors">Terrace Defense</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Basement Tanking</a></li>
-              <li><a href="#grouting" className="hover:text-white transition-colors">Negative Pressure Grouting</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-heading font-bold mb-4">Navigation</h4>
-            <ul className="space-y-2 text-white/70 text-sm">
-              <li><a href="/services" className="hover:text-white transition-colors">Recent Projects</a></li>
-              <li><a href="/about" className="hover:text-white transition-colors">Our Philosophy</a></li>
-              <li><a href="/contact" className="hover:text-white transition-colors">Contact Engineering</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-heading font-bold mb-4">Contact</h4>
-            <p className="text-white/70 text-sm mb-1">Chennai Head Office</p>
-            <p className="text-white/70 text-sm">123, Anna Salai, Chennai, TN 600002</p>
+      {/* Section 4: CTA Section */}
+      <section className="py-32 bg-white">
+        <div className="max-w-6xl mx-auto px-6 md:px-12 text-center">
+          <div className="bg-slate-50 p-12 md:p-24 rounded-[3.5rem] relative overflow-hidden shadow-sm border border-slate-100">
+            <div className="relative z-10">
+              <h2 className="text-5xl md:text-6xl font-extrabold text-primary mb-8 tracking-tighter leading-tight">Don&apos;t Wait for the Monsoon.</h2>
+              <p className="text-slate-500 text-xl mb-12 max-w-2xl mx-auto font-medium">
+                Early detection saves millions in structural damages. Book a professional diagnostic inspection today.
+              </p>
+              <div className="flex flex-wrap justify-center gap-6">
+                <button className="bg-yellow-500 text-primary px-12 py-5 rounded-2xl font-extrabold text-lg shadow-xl shadow-yellow-500/20 hover:scale-105 transition-transform active:scale-95">
+                  Book Inspection Now
+                </button>
+                <div className="flex gap-3">
+                  <a className="w-16 h-16 bg-white text-primary rounded-2xl shadow-ambient flex items-center justify-center hover:bg-slate-50 transition-all border border-slate-100" href="tel:+919100000000">
+                    <span className="material-symbols-outlined text-2xl">call</span>
+                  </a>
+                  <a className="w-16 h-16 bg-[#25D366] text-white rounded-2xl shadow-ambient flex items-center justify-center hover:opacity-90 transition-all" href="https://wa.me/919100000000">
+                    <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>chat</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+            {/* Decorative elements */}
+            <div className="absolute -right-20 -bottom-20 w-80 h-80 bg-yellow-500/5 rounded-full blur-3xl"></div>
+            <div className="absolute -left-20 -top-20 w-80 h-80 bg-primary/5 rounded-full blur-3xl"></div>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/20 flex flex-col md:flex-row justify-between items-center gap-4 text-white/50 text-sm">
-          <span>© 2024 SealRight Waterproofing Chennai.</span>
-          <div className="flex gap-6">
-            <a href="#" className="hover:text-white transition-colors">Privacy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms</a>
-          </div>
-        </div>
-      </footer>
+      </section>
     </div>
   );
 }

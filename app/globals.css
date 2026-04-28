@@ -84,3 +84,29 @@ h1, h2, h3, h4, h5, h6 {
   backdrop-filter: blur(12px);
 }
 
+.number-bg {
+  position: absolute;
+  font-size: clamp(8rem, 15vw, 12rem);
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(0, 30, 64, 0.04);
+  z-index: 0;
+  user-select: none;
+  pointer-events: none;
+  font-family: var(--font-heading);
+}
+
+.service-card-hover:hover .service-image {
+  transform: scale(1.05);
+}
+
+.image-container-mask {
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #001e40 0%, #3a5f94 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
