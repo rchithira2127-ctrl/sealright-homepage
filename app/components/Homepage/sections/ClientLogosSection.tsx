@@ -67,12 +67,13 @@ export default function ClientLogosSection() {
         >
           {logos.map((logo) => (
             <div key={logo.name} className="relative h-8 md:h-12 w-24 md:w-32">
-              <Image
-                src={logo.src}
-                alt={logo.name}
-                fill
-                className="object-contain"
-              />
+                <Image
+                  src={logo.src}
+                  alt={logo.name}
+                  fill
+                  sizes="(max-width: 768px) 100px, 150px"
+                  className="object-contain"
+                />
             </div>
           ))}
         </div>

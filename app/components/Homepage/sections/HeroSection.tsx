@@ -51,6 +51,7 @@ export default function HeroSection() {
           src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqlilFB4dVt678vGx6082kv2uBVLqJsGHSDYOCIt9dn81Fcw4nX4xVOICGc2fsrV5vYhG6HnOY62-_JipaNSIOAa5Vz1vfwmDwhgy7bV374DN3PS-LwBGJD6dfrtXAjZpLqks_zVoXkeDiYt7rQ_NlZTxKfqbIMs4oQRIjj5smHQR20y96eIedDb0F2Gql0C1of3UhPVeU1atpK6-GFXA1x-ExBQxLHgdBtNCEdzZshlLS5cZz6zmodIX6OXFzhL5EvSmjJzIjhMeX"
           alt="Water damaged ceiling interior"
           fill
+          sizes="100vw"
           className="object-cover opacity-30"
           priority
         />
@@ -155,6 +156,7 @@ export default function HeroSection() {
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwNopLa8jCZGWeJtLjRh2tqOme2Q1gSRlKgEni0N6_YWOh6aoPEcnuaoJpAUkv6FtoH40Z6H2w5QNE4lFUVj_i6JN2U6b51_aYqBS1HUhqeDUBhn4RzR5O8nAvt-MCPhq1Q0IlnllITBGY882h7TZxzF43HitQ6Gdz1slqHeUHH4fT94aYA1eFBWzz7huKAW4SLxxUDDMRRKL4IzTLAsfj26UT8VIO6-ZDFNAhqE7OVa9rAZjRizgTlNQblB7z7q7VuAXoNDxeZebO"
               alt="Professional waterproofing technician applying polymer coating"
               fill
+              sizes="(max-width: 768px) 100vw, 50vw"
               className="object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute bottom-6 left-6 right-6 p-6 bg-white/90 backdrop-blur rounded-2xl">

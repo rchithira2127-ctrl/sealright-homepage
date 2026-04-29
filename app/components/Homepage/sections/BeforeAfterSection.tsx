@@ -97,6 +97,7 @@ export default function BeforeAfterSection() {
                     src={img.src}
                     alt={img.alt}
                     fill
+                    sizes="(max-width: 768px) 50vw, 25vw"
                     className="object-cover"
                   />
                 </div>

@@ -29,6 +29,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${manrope.variable} ${workSans.variable} h-full antialiased scroll-smooth`}
+      data-scroll-behavior="smooth"
     >
       <head>
         <link

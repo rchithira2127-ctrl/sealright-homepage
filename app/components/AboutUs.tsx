@@ -129,6 +129,7 @@ export default function AboutUs() {
                           src={`https://lh3.googleusercontent.com/aida-public/AB6AXuDQ7Wyf13PcKr3lZmnY8A9K3oDfkZZkyC_AYcklragup7pNOHpA7vwPb_XLR_956TLT2WiK0vX7fDX9wqvaPyd7-pQkJZrSl0MvuTJjCHmCnEHMwiOxEhsG4aQ7ojsIEUxPyv4jSnkWKHBCHYRnoHoxvkX2fodFgcbOricRWZgSblZwxa6TDjpI1Wd0UtP-kSh1d_2v7YEFfSA7PFSqOwe4rkmLqgYcjrEVbbanSvRhtOIC1bo-nhaBJDJ_gWdPIg1Jp2SMolSjcS42`}
                           alt="Client"
                           fill
+                          sizes="40px"
                           className="object-cover"
                         />
                       </div>
@@ -150,6 +151,7 @@ export default function AboutUs() {
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvdEDpXYk1W3Dh59dEEUf-OSL1tf4h4ieEdum4SZ2ZmtiWtIPTOOf0sfR0ujwemRK5xyqcBAzWCc-ln8St9wemJzAx2VRHrEOJA76gnIuC95CZMie9og8RuA_Q63nCJAgw2NDtqAHTxXcADZbn3RazJKx0YTKV9tmGs8B7T3grXTp3B8EBcuIQsFFJwL8yn3nOkXXFs-HAgKrp1Z40cVKQCE67I7Z7UxtuUVtRCwbUBax1yS5PeLQHJPzYvv8dMq8FE6MMvoPN1JjF"
                 alt="Architectural Excellence"
                 fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover grayscale-[0.2] group-hover:grayscale-0 transition-all duration-700 hero-image"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/40 to-transparent"></div>
@@ -320,13 +322,23 @@ export default function AboutUs() {
           <div className="max-w-3xl mx-auto relative z-10">
             <h2 className="text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter">Your Building Deserves Permanence.</h2>
             <p className="text-white/70 text-xl mb-12 font-medium">Schedule a forensic structural analysis today with Chennai&apos;s most trusted experts.</p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <button className="bg-tertiary-fixed-dim text-on-tertiary-fixed px-12 py-6 rounded-2xl font-black shadow-2xl hover:scale-105 transition-all duration-300 active:scale-95">
-                Book Free Inspection
-              </button>
-              <button className="bg-white/10 text-white border border-white/20 backdrop-blur-md px-12 py-6 rounded-2xl font-black hover:bg-white/20 transition-all active:scale-95">
-                Call +91 98400 00000
-              </button>
+            <div className="flex justify-center items-center gap-8">
+              <a
+                href="tel:+919840000000"
+                className="w-16 h-16 bg-white text-primary rounded-2xl shadow-xl flex items-center justify-center hover:bg-slate-50 transition-all border border-slate-100 group"
+              >
+                <span className="material-symbols-outlined text-2xl group-hover:scale-110 transition-transform">call</span>
+              </a>
+              <a
+                href="https://wa.me/919840000000"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-16 h-16 bg-[#25D366] text-white rounded-2xl shadow-xl flex items-center justify-center hover:opacity-90 transition-all group"
+              >
+                <svg className="w-8 h-8 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                </svg>
+              </a>
             </div>
           </div>
         </div>
