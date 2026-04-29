@@ -43,3 +43,6 @@ next-env.d.ts
 # MCP config (contains API keys - never commit)
 app/mcp.json
 mcp.json
+
+app/mcp.json
+.env
