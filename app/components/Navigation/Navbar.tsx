@@ -125,16 +125,20 @@ export default function Navbar() {
           {/* Logo */}
           <Link
             href="/"
-            className="font-heading font-bold text-2xl text-[var(--primary)] tracking-tight hover:opacity-80 transition-opacity"
+            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
           >
-            Seal<span className="text-[var(--tertiary-fixed-dim)]">Right</span>
+            <img 
+              src="https://lh3.googleusercontent.com/aida/ADBb0ui6maIo8cTai-tUQnHYIOuA6JleTXnzIbAdVzjyU1dGsOJ_JjmUe1lRsKp_ltKqLAeoRinRMEZBxaw1ISvbjzJfuSY8vvdwjYEkGPMQG_rv3oiGbkulet3dBqBudY--i-VKvWrn7F0ftMSbiAmXPwfkrdCiVKlaHN-lpHpu5EQPTmG1A-Bbgr_dGnewpcTFqOg8LOmhRBoqZgz2wjqvIFW3XtJl-HFSRQQG1bqVoJleRosWgBr5F7zHVqmApMBFbukBj2m0v4QqCg" 
+              alt="SealRight Logo" 
+              className="h-14 w-auto object-contain"
+            />
           </Link>
 
           {/* Desktop Links */}
           <div className="hidden md:flex items-center gap-1">
             {NAV_LINKS.map((link) => (
               <Link
-                key={link.href}
+                key={link.label}
                 href={link.href}
                 className={`relative px-4 py-2 rounded-lg text-sm font-semibold font-sans transition-colors duration-200 group ${
                   isActive(link.href)
@@ -158,14 +162,13 @@ export default function Navbar() {
 
           {/* Desktop CTAs */}
           <div className="hidden md:flex items-center gap-3">
-            <motion.a
+            <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
-              href="/contact"
               className="bg-[var(--primary)] text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg shadow-[var(--primary)]/20 hover:brightness-110 transition-all duration-300"
             >
               Enquiry Now
-            </motion.a>
+            </motion.button>
           </div>
 
           {/* Mobile hamburger */}

@@ -25,8 +25,8 @@ export default function SidebarQuickConnect() {
         whileHover={{ scale: 1.1, x: -2 }}
         className="w-12 h-12 bg-[#fabd00] rounded-2xl flex items-center justify-center shadow-lg shadow-yellow-500/20 active:scale-95 transition-all"
       >
-        <span className="material-symbols-outlined text-[#261a00] text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>
-          sms
+        <span className="material-symbols-outlined text-[#261a00] text-2xl">
+          chat
         </span>
       </motion.a>
 

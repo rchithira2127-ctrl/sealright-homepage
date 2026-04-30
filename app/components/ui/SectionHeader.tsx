@@ -8,6 +8,7 @@ interface SectionHeaderProps {
   subtitle?: string;
   centered?: boolean;
   light?: boolean;
+  showAccent?: boolean;
 }
 
 const fadeUp = {
@@ -25,6 +26,7 @@ export default function SectionHeader({
   subtitle,
   centered = true,
   light = false,
+  showAccent = true,
 }: SectionHeaderProps) {
   return (
     <motion.div
@@ -32,27 +34,32 @@ export default function SectionHeader({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: "-80px" }}
-      className={`max-w-3xl mb-16 ${centered ? "mx-auto text-center" : ""}`}
+      className={`max-w-3xl ${centered ? "mx-auto text-center" : "text-left"}`}
     >
       {eyebrow && (
-        <p
-          className={`text-label-md mb-3 ${
-            light ? "text-[var(--tertiary-fixed-dim)]" : "text-[var(--on-surface-variant)]"
+        <span
+          className={`nav-label inline-block font-bold mb-4 uppercase tracking-widest text-xs ${
+            light ? "text-[var(--tertiary-fixed-dim)]" : "text-[var(--primary)]"
           }`}
         >
           {eyebrow}
-        </p>
+        </span>
       )}
       <h2
-        className={`text-heading-md ${
+        className={`text-4xl md:text-5xl font-extrabold mb-4 leading-tight ${
           light ? "text-white" : "text-[var(--primary)]"
         }`}
       >
         {title}
       </h2>
+      
+      {showAccent && (
+        <div className={`h-1.5 w-24 bg-[var(--tertiary-fixed-dim)] rounded-full mb-6 ${centered ? "mx-auto" : "mr-auto"}`} />
+      )}
+
       {subtitle && (
         <p
-          className={`text-body-lg mt-2 ${
+          className={`text-xl font-light leading-relaxed ${
             light ? "text-white/70" : "text-[var(--on-surface-variant)]"
           }`}
         >

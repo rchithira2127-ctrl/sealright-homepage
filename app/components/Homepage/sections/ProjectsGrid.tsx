@@ -81,6 +81,7 @@ export default function ProjectsGrid() {
             title="Recent Projects"
             subtitle="From landmark apartments to industrial warehouses, we protect Chennai's infrastructure."
             centered={false}
+            showAccent={false}
           />
           <motion.div
             whileHover={{ scale: 1.04 }}

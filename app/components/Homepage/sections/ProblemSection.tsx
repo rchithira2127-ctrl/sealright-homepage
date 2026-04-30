@@ -95,7 +95,7 @@ export default function ProblemSection() {
       <div className="container mx-auto px-6 md:px-12">
         <SectionHeader
           title="Don't Let Leaks Damage Your Home"
-          subtitle="Early diagnosis prevents structural damage worth lakhs. Identify your problem below."
+          centered={true}
         />
         <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {problems.map((card) => (
