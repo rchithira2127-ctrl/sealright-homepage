@@ -1,37 +1,47 @@
 "use client";
 
 import { motion } from "framer-motion";
-
-const links = [
-  {
-    href: "tel:+910000000000",
-    title: "Call Support",
-    icon: "call",
-    className: "bg-[var(--tertiary-fixed-dim)] text-[var(--on-tertiary-fixed)]",
-  },
-  {
-    href: "https://wa.me/910000000000",
-    title: "WhatsApp",
-    icon: "chat",
-    className: "text-white/80 hover:text-white",
-  },
-];
+import Link from "next/link";
 
 export default function SidebarQuickConnect() {
   return (
-    <aside className="fixed right-0 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-2 p-2 bg-[var(--primary)] rounded-l-2xl shadow-2xl">
-      {links.map((link) => (
-        <motion.a
-          key={link.title}
-          href={link.href}
-          title={link.title}
-          whileHover={{ x: -4 }}
-          transition={{ type: "spring", stiffness: 400, damping: 20 }}
-          className={`flex items-center justify-center p-2.5 rounded-lg transition-colors ${link.className}`}
-        >
-          <span className="material-symbols-outlined text-xl">{link.icon}</span>
-        </motion.a>
-      ))}
+    <aside className="fixed right-0 top-1/2 -translate-y-1/2 z-40 flex flex-col items-center gap-6 p-4 bg-[#001e40] rounded-l-[2rem] shadow-2xl border-l border-y border-white/10">
+      {/* Call Icon */}
+      <motion.a
+        href="tel:+919840000000"
+        title="Call Now"
+        whileHover={{ scale: 1.1, x: -2 }}
+        className="text-white hover:text-white/80 transition-colors"
+      >
+        <span className="material-symbols-outlined text-2xl">call</span>
+      </motion.a>
+
+      {/* WhatsApp / Chat Button (Yellow) */}
+      <motion.a
+        href="https://wa.me/919840000000"
+        title="WhatsApp Now"
+        target="_blank"
+        rel="noopener noreferrer"
+        whileHover={{ scale: 1.1, x: -2 }}
+        className="w-12 h-12 bg-[#fabd00] rounded-2xl flex items-center justify-center shadow-lg shadow-yellow-500/20 active:scale-95 transition-all"
+      >
+        <span className="material-symbols-outlined text-[#261a00] text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>
+          sms
+        </span>
+      </motion.a>
+
+      {/* Divider */}
+      <div className="w-8 h-px bg-white/10" />
+
+      {/* Help / FAQ Icon */}
+      <motion.a
+        href="/contact"
+        title="Contact Support"
+        whileHover={{ scale: 1.1, x: -2 }}
+        className="text-white/60 hover:text-white transition-colors"
+      >
+        <span className="material-symbols-outlined text-2xl">help</span>
+      </motion.a>
     </aside>
   );
 }

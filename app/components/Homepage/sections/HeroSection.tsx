@@ -1,170 +1,116 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import gsap from "gsap";
 
 const trustBadges = [
-  { icon: "verified", label: "Long-lasting solutions" },
-  { icon: "groups", label: "Experienced team" },
-  { icon: "verified_user", label: "Reliable service" },
-];
-
-const ctaButtons = [
-  {
-    href: "#contact",
-    label: "Get Free Inspection",
-    className:
-      "bg-[var(--tertiary-fixed-dim)] text-[var(--on-tertiary-fixed)] shadow-[0_8px_24px_rgba(250,189,0,0.35)] hover:brightness-110",
-    icon: null,
-  },
-  {
-    href: "tel:+910000000000",
-    label: "Call Now",
-    className:
-      "bg-white/10 backdrop-blur-md border border-white/20 text-white hover:bg-white/20",
-    icon: "call",
-  },
+  { icon: "verified", label: "Certified Grade-A Materials" },
+  { icon: "engineering", label: "Skilled Engineers" },
+  { icon: "schedule", label: "On-Time Completion" },
 ];
 
 export default function HeroSection() {
-  const particlesRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!particlesRef.current) return;
-    gsap.to(Array.from(particlesRef.current.children), {
-      y: "-=20",
-      duration: 3,
-      ease: "sine.inOut",
-      yoyo: true,
-      repeat: -1,
-      stagger: 0.8,
-    });
-  }, []);
-
   return (
-    <section className="relative min-h-[92vh] flex items-center overflow-hidden bg-[var(--primary)]">
-      {/* Background image */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqlilFB4dVt678vGx6082kv2uBVLqJsGHSDYOCIt9dn81Fcw4nX4xVOICGc2fsrV5vYhG6HnOY62-_JipaNSIOAa5Vz1vfwmDwhgy7bV374DN3PS-LwBGJD6dfrtXAjZpLqks_zVoXkeDiYt7rQ_NlZTxKfqbIMs4oQRIjj5smHQR20y96eIedDb0F2Gql0C1of3UhPVeU1atpK6-GFXA1x-ExBQxLHgdBtNCEdzZshlLS5cZz6zmodIX6OXFzhL5EvSmjJzIjhMeX"
-          alt="Water damaged ceiling interior"
-          fill
-          sizes="100vw"
-          className="object-cover opacity-30"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[var(--primary)] via-[var(--primary)]/80 to-transparent" />
-      </div>
+    <section className="relative pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[var(--primary)]/5 rounded-full blur-[120px] -mr-48 -mt-48 pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[var(--tertiary-fixed-dim)]/10 rounded-full blur-[100px] -ml-24 -mb-24 pointer-events-none" />
 
-      {/* Floating orbs (GSAP-animated) */}
-      <div ref={particlesRef} className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-20 right-20 w-64 h-64 rounded-full bg-[var(--tertiary-fixed-dim)]/10 blur-3xl" />
-        <div className="absolute bottom-10 left-10 w-48 h-48 rounded-full bg-white/5 blur-2xl" />
-        <div className="absolute top-1/2 right-1/3 w-32 h-32 rounded-full bg-[var(--primary-container)]/30 blur-2xl" />
-      </div>
-
-      <div className="container mx-auto px-6 md:px-12 relative z-10 grid md:grid-cols-2 gap-12 items-center py-24">
-        {/* Left content */}
-        <div className="max-w-2xl">
-          <motion.span
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-block px-4 py-1.5 bg-[var(--tertiary-fixed-dim)] text-[var(--on-tertiary-fixed)] text-xs font-bold rounded-full mb-6 text-label-md"
-          >
-            PREMIUM PROTECTION
-          </motion.span>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-6"
-          >
-            Water Leakage Problems?{" "}
-            <span className="text-[var(--tertiary-fixed-dim)]">
-              We Fix It Right.
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-xl text-white/80 mb-10 leading-relaxed font-light"
-          >
-            Trusted waterproofing experts in Chennai providing engineering-grade
-            solutions to protect your structural integrity.
-          </motion.p>
-
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        <div className="lg:col-span-7">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="flex flex-wrap gap-4"
+            initial={{ opacity: 0, x: -40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
-            {ctaButtons.map((btn) => (
-              <motion.a
-                key={btn.label}
-                href={btn.href}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.97 }}
-                className={`flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-lg transition-all ${btn.className}`}
-              >
-                {btn.icon && (
-                  <span className="material-symbols-outlined">{btn.icon}</span>
-                )}
-                {btn.label}
-              </motion.a>
-            ))}
-          </motion.div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--primary-container)] rounded-full text-[var(--on-primary-container)] text-xs font-black uppercase tracking-widest mb-8">
+              <span className="w-2 h-2 rounded-full bg-[var(--primary)] animate-pulse"></span>
+              Chennai&apos;s Trusted Shield
+            </div>
+            <h1 className="text-6xl md:text-8xl font-extrabold text-[var(--primary)] tracking-tighter leading-[0.9] mb-10">
+              Structural <br />
+              Integrity <br />
+              <span className="text-[var(--tertiary-fixed-dim)]">Reinforced.</span>
+            </h1>
+            <p className="text-xl md:text-2xl text-[var(--on-surface-variant)] leading-relaxed max-w-xl mb-12 font-medium">
+              We provide surgical-grade waterproofing and architectural 
+              restoration solutions that last for generations.
+            </p>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="mt-16 flex flex-wrap gap-8"
-          >
-            {trustBadges.map((badge) => (
-              <div
-                key={badge.icon}
-                className="flex items-center gap-3 text-white/70"
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.5 }}
+              className="flex flex-wrap gap-4"
+            >
+              <button className="bg-[var(--tertiary-fixed-dim)] text-[var(--on-tertiary-fixed)] px-8 py-4 rounded-xl font-bold text-lg hover:brightness-110 active:scale-95 transition-all shadow-xl shadow-yellow-500/10">
+                Get Free Inspection
+              </button>
+              <a
+                href="tel:+919840000000"
+                className="bg-white/10 backdrop-blur-md border border-[var(--primary)]/20 text-[var(--primary)] px-8 py-4 rounded-xl font-bold text-lg hover:bg-white/20 transition-all flex items-center gap-2"
               >
-                <span
-                  className="material-symbols-outlined text-[var(--tertiary-fixed-dim)]"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
+                <span className="material-symbols-outlined text-[#25D366]" data-icon="call">call</span>
+                Call Now
+              </a>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
+              className="mt-16 flex flex-wrap gap-8"
+            >
+              {trustBadges.map((badge) => (
+                <div
+                  key={badge.icon}
+                  className="flex items-center gap-3 text-[var(--on-surface-variant)]/70"
                 >
-                  {badge.icon}
-                </span>
-                <span className="text-sm font-medium">{badge.label}</span>
-              </div>
-            ))}
+                  <span
+                    className="material-symbols-outlined text-[var(--tertiary-fixed-dim)]"
+                    style={{ fontVariationSettings: "'FILL' 1" }}
+                  >
+                    {badge.icon}
+                  </span>
+                  <span className="text-sm font-bold uppercase tracking-widest">{badge.label}</span>
+                </div>
+              ))}
+            </motion.div>
           </motion.div>
         </div>
 
-        {/* Right image card */}
         <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.9, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="hidden md:block relative"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5 relative"
         >
-          <div className="aspect-square rounded-3xl overflow-hidden shadow-2xl rotate-3 relative group transition-transform duration-500 hover:rotate-0">
+          <div className="aspect-[4/5] rounded-[3rem] overflow-hidden shadow-2xl relative rotate-2 group hover:rotate-0 transition-transform duration-700">
             <Image
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwNopLa8jCZGWeJtLjRh2tqOme2Q1gSRlKgEni0N6_YWOh6aoPEcnuaoJpAUkv6FtoH40Z6H2w5QNE4lFUVj_i6JN2U6b51_aYqBS1HUhqeDUBhn4RzR5O8nAvt-MCPhq1Q0IlnllITBGY882h7TZxzF43HitQ6Gdz1slqHeUHH4fT94aYA1eFBWzz7huKAW4SLxxUDDMRRKL4IzTLAsfj26UT8VIO6-ZDFNAhqE7OVa9rAZjRizgTlNQblB7z7q7VuAXoNDxeZebO"
-              alt="Professional waterproofing technician applying polymer coating"
+              alt="Professional waterproofing application"
               fill
-              sizes="(max-width: 768px) 100vw, 50vw"
+              priority
+              sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover group-hover:scale-105 transition-transform duration-700"
             />
-            <div className="absolute bottom-6 left-6 right-6 p-6 bg-white/90 backdrop-blur rounded-2xl">
-              <p className="text-[var(--primary)] font-bold text-lg leading-tight">
-                Serving 500+ Happy Homes across Chennai
-              </p>
-            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[var(--primary)]/40 to-transparent" />
           </div>
+          
+          {/* Floating experience card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1, duration: 0.8 }}
+            className="absolute -bottom-10 -left-10 bg-white p-8 rounded-3xl shadow-2xl border border-[var(--outline-variant)]/10 hidden md:block"
+          >
+            <div className="flex items-center gap-4">
+              <div className="text-4xl font-black text-[var(--primary)]">25+</div>
+              <div className="text-xs font-black uppercase tracking-widest text-[var(--on-surface-variant)] leading-tight">
+                Years of <br /> Engineering <br /> Mastery
+              </div>
+            </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>

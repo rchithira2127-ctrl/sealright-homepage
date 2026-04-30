@@ -7,7 +7,7 @@ import ServicesSection from "./sections/ServicesSection";
 import WhyChooseUsSection from "./sections/WhyChooseUsSection";
 import VideoSection from "./sections/VideoSection";
 import ProjectsGrid from "./sections/ProjectsGrid";
-import ClientLogosSection from "./sections/ClientLogosSection";
+
 import CTABanner from "./sections/CTABanner";
 import FooterSection from "./sections/FooterSection";
 
@@ -21,7 +21,7 @@ export default function Homepage() {
       <WhyChooseUsSection />
       <VideoSection />
       <ProjectsGrid />
-      <ClientLogosSection />
+
       <CTABanner />
       <FooterSection />
     </main>

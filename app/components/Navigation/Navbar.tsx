@@ -161,20 +161,10 @@ export default function Navbar() {
             <motion.a
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
-              href="https://wa.me/919100000000"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-[var(--surface-container-high)] text-[var(--on-surface-variant)] px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[var(--surface-container-lowest)] transition-colors duration-200 border border-[var(--outline-variant)]/40"
+              href="/contact"
+              className="bg-[var(--primary)] text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg shadow-[var(--primary)]/20 hover:brightness-110 transition-all duration-300"
             >
-              <span>💬</span> WhatsApp
-            </motion.a>
-            <motion.a
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.96 }}
-              href="tel:+919100000000"
-              className="flex items-center gap-2 bg-[var(--tertiary-fixed-dim)] text-[var(--on-tertiary-fixed)] px-5 py-2 rounded-lg text-sm font-bold shadow-[0_4px_12px_rgba(250,189,0,0.3)] hover:bg-yellow-400 transition-colors duration-200"
-            >
-              <span>📞</span> Call Now
+              Enquiry Now
             </motion.a>
           </div>
 
@@ -239,20 +229,13 @@ export default function Navbar() {
 
               {/* Mobile CTAs */}
               <div className="flex flex-col gap-3 mt-6">
-                <a
-                  href="https://wa.me/919100000000"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 bg-[var(--surface-container-low)] text-[var(--on-surface)] px-5 py-3 rounded-xl font-semibold text-sm border border-[var(--outline-variant)]/30"
+                <Link
+                  href="/contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center bg-[var(--primary)] text-white px-5 py-4 rounded-xl font-bold text-base shadow-lg shadow-[var(--primary)]/20 active:scale-95 transition-all"
                 >
-                  <span>💬</span> WhatsApp Us
-                </a>
-                <a
-                  href="tel:+919100000000"
-                  className="flex items-center justify-center gap-2 bg-[var(--tertiary-fixed-dim)] text-[var(--on-tertiary-fixed)] px-5 py-3 rounded-xl font-bold text-sm shadow-[0_4px_12px_rgba(250,189,0,0.3)]"
-                >
-                  <span>📞</span> Call +91 91000 00000
-                </a>
+                  Enquiry Now
+                </Link>
               </div>
 
               {/* Footer note */}
