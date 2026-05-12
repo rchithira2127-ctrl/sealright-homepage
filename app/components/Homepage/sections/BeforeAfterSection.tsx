@@ -11,16 +11,16 @@ const guarantees = [
 
 const beforeAfterImages = [
   {
-    src: "https://lh3.googleusercontent.com/aida-public/AB6AXuAn79uaGSPCD6VWJ_qrqUdoKq65AZWlaT1UG5o5EDqdi5a1yR6wdukByDwTDovmKBkIuRQ437rnFPzru72_7Jvrc5mV46JZwqIK7IgVAZmjB4xaEZ2COz2uCQDIclYMWb2MbfIUxTMWGD9hi6iaiQox-wfhUElj6MF1HFgpS5e3rpYARjqHFvYT-HnJXyo9S2pXWPPJ6MEsABFgwRozGP8able3Nq5mYDeGu2dASpZmVRPPQu8iscninH1KLPFI5c7JGnW1Ag1RyE0r",
-    alt: "Cracked and leaking concrete roof before repair",
+    src: "https://res.cloudinary.com/deaafsb0j/image/upload/v1778309477/seal-right/before_terrace_qjkebl.png",
+    alt: "Cracked and leaking terrace before waterproofing treatment",
     label: "Before Treatment",
     labelBg: "bg-red-500",
     border: "border-red-100",
     offset: false,
   },
   {
-    src: "https://lh3.googleusercontent.com/aida-public/AB6AXuA54QzxLzUqv5o1Gdqn5zPSleXgswFtSVa3XepnRVxah-P7QLdV2zwoDVPPXepjgnDYU3DJ5F9gEX3zfnu34l7dvMX-VR0N0_IdlROp7M--t4DBiHYf9ayo543iG7_K5v6Z3RPdBk6fjLW05ESfdumsSE2g4m6BlR10pYG_FW5E0fMQ0mBEENZZZB1SeemEUZTcqvaG3zKxXtJvScS02MrtITR7qChMN_Q97RxObgwBis8XUaE1_yOyF9Y9zyDinDvn_TFOkUAoB16T",
-    alt: "Roof now sealed with smooth white reflective waterproofing coating",
+    src: "https://res.cloudinary.com/deaafsb0j/image/upload/v1778309478/seal-right/after_terrace_frq8xh.png",
+    alt: "Terrace sealed with smooth waterproofing coating after SealRight treatment",
     label: "After SealRight",
     labelBg: "bg-green-500",
     border: "border-green-100",

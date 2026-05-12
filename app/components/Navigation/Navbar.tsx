@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -116,18 +117,15 @@ export default function Navbar() {
         ref={navRef}
         className={`fixed top-0 left-0 right-0 z-50 px-6 md:px-10 transition-all duration-300 ${
           scrolled
-            ? "py-3 bg-white/90 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,30,64,0.08)] border-b border-[var(--outline-variant)]/30"
-            : "py-5 glass-nav"
+            ? "py-1 bg-white/90 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,30,64,0.08)] border-b border-[var(--outline-variant)]/30"
+            : "py-1 glass-nav"
         }`}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
 
           {/* Logo */}
-          <Link
-            href="/"
-            className="font-heading font-bold text-2xl text-[var(--primary)] tracking-tight hover:opacity-80 transition-opacity"
-          >
-            Seal<span className="text-[var(--tertiary-fixed-dim)]">Right</span>
+          <Link href="/" className="hover:opacity-80 transition-opacity">
+            <Image src="/logo.png" alt="SealRight Logo" width={200} height={100} className="h-20 w-auto scale-[1.4] origin-left" priority />
           </Link>
 
           {/* Desktop Links */}
@@ -162,7 +160,7 @@ export default function Navbar() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.96 }}
               href="/contact"
-              className="bg-[var(--primary)] text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg shadow-[var(--primary)]/20 hover:brightness-110 transition-all duration-300"
+              className="bg-[var(--tertiary-fixed-dim)] text-[var(--on-tertiary-fixed)] px-6 py-2.5 rounded-xl text-sm font-bold shadow-[0_4px_12px_rgba(250,189,0,0.35)] hover:brightness-110 transition-all duration-300"
             >
               Enquiry Now
             </motion.a>
