@@ -32,8 +32,8 @@ const services: Service[] = [
   },
   {
     icon: "foundation",
-    title: "Renovation",
-    description: "Premium civil renovations to revitalize aging properties.",
+    title: "Building Renovation",
+    description: "Structural and aesthetic renovation solutions for modernizing buildings.",
     href: "/services",
   },
   {

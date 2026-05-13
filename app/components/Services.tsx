@@ -98,7 +98,7 @@ export default function Services() {
       {/* ─── Interactive Service Grid ─── */}
       <section className="bg-surface-container-low py-24 px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
             
             {/* Service Card 1 */}
             <motion.div {...fadeInUp} className="group">
@@ -144,6 +144,31 @@ export default function Services() {
               </div>
               <h3 className="text-3xl font-extrabold text-primary mb-4 tracking-tight">Structural Rehabilitation</h3>
               <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Restoring the integrity of aging structures through fiber-reinforced polymer (FRP) wrapping, micro-concreting, and pressure grouting.</p>
+              <a className="inline-flex items-center font-bold text-primary group-hover:gap-3 transition-all cursor-pointer" href="#">
+                View Technical Systems 
+                <span className="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+              </a>
+            </motion.div>
+
+            {/* Service Card 3 */}
+            <motion.div {...fadeInUp} className="group lg:mt-12">
+              <div className="relative overflow-hidden rounded-3xl bg-white aspect-[4/3] mb-8 transition-all duration-500 hover:shadow-premium border border-white">
+                <Image 
+                  src="https://res.cloudinary.com/deaafsb0j/image/upload/v1778596266/seal-right/20220826_113235_udavgx.jpg"
+                  alt="Building Renovation"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+                <div className="absolute bottom-8 left-8">
+                  <div className="bg-tertiary-fixed-dim text-on-tertiary-fixed p-4 rounded-2xl inline-flex items-center mb-4 shadow-lg">
+                    <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>foundation</span>
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-3xl font-extrabold text-primary mb-4 tracking-tight">Building Renovation</h3>
+              <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Complete structural and aesthetic renovation solutions designed to restore, modernize, and enhance residential and commercial buildings.</p>
               <a className="inline-flex items-center font-bold text-primary group-hover:gap-3 transition-all cursor-pointer" href="#">
                 View Technical Systems 
                 <span className="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
