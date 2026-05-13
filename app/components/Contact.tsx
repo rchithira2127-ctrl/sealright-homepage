@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import FooterSection from "./Homepage/sections/FooterSection";
+import WhatsappIcon from "@/app/components/ui/WhatsappIcon";
 
 export default function Contact() {
   return (
@@ -217,8 +218,8 @@ export default function Contact() {
                 <span className="material-symbols-outlined text-2xl">call</span>
                 Immediate Call
               </a>
-              <a className="flex items-center justify-center gap-4 bg-yellow-400 text-[var(--primary)] px-12 py-5 rounded-2xl font-bold hover:scale-105 transition-all shadow-2xl" href="https://wa.me/919840012345">
-                <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>chat</span>
+              <a className="flex items-center justify-center gap-4 bg-[var(--tertiary-fixed-dim)] text-[var(--on-tertiary-fixed)] px-12 py-5 rounded-2xl font-bold hover:brightness-110 transition-all shadow-[0_8px_24px_rgba(250,189,0,0.35)]" href="https://wa.me/919840012345" target="_blank" rel="noopener noreferrer">
+                <WhatsappIcon className="w-6 h-6" />
                 WhatsApp Support
               </a>
             </div>

@@ -21,7 +21,7 @@ const problems: ProblemCard[] = [
     description:
       "Bubbling paint and unsightly patches are signs of deep structural moisture that can lead to health issues.",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuB86U81aF4zbXTeK7xsolmRm8LwuxelmBTuycMYuklGowpUXP4mIL1celoxReCGeubBiisbmqe5NxsSc-1gVByR9ADMV-NreeTp9082sn_RPRDIndGRH4ZUKp3gsZJrzDAhZ6S_6DcCCOaYe5XtqgZMvVzCNNDWwvGMS1cNDvy4sSydKx4oykcL3wTqnC4E0itJpUw91npdOJ0VqAdGuunr_BN1UxIr2AiQBXNUBFlnubuQBqM2K1YTAZCbjYSflgQnGe7nKnlSheEB",
+      "https://res.cloudinary.com/deaafsb0j/image/upload/f_auto,q_auto,w_800/v1778653232/seal-right/IMG-20201221-WA0053_1_w3t68b.jpg",
     imageAlt: "Inner wall dampness with bubbling paint and fungal growth",
   },
   {
@@ -29,7 +29,7 @@ const problems: ProblemCard[] = [
     description:
       "Cracks in roof slabs allow monsoon rains to seep into your living space, weakening the entire structure.",
     image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuA7kCAlmbuP1foQVjfGAJyPd4rf7XhlktrSKJ47S-slR5S4B7_XVoQFiZbkbxOJgD-ZUZ3CkUG9lmL04vQpb-a0yV6pTkyL-niIgGy-vVOD__VFrHYj7XPRSBviUa5di16tvNcvl7XSxPLyP5ybUKG07NwSzIoxlAIJ_LWm08LSI5U1yXr6aNGld2I0KNVHRduc9lVfHYm6ymutMmEHHOKyi-eZcZCnwLe4Pn-RROlF9GlL2FNcZltrnlxRrSg69MlM0w3KYda0U-RT",
+      "https://res.cloudinary.com/deaafsb0j/image/upload/f_auto,q_auto,w_800/v1778596592/seal-right/20211204_142510_hrhhlj.jpg",
     imageAlt: "Cracked concrete terrace with standing water and moss growth",
   },
   {

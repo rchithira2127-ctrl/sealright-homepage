@@ -1,7 +1,10 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx tsc *)"
+      "Bash(npx tsc *)",
+      "Read(//d/Sri sai Foundation/**)",
+      "Read(//c/Users/Vignesh Ashokan/**)",
+      "Read(//d//**)"
     ]
   }
 }

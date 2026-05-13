@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -116,22 +117,15 @@ export default function Navbar() {
         ref={navRef}
         className={`fixed top-0 left-0 right-0 z-50 px-6 md:px-10 transition-all duration-300 ${
           scrolled
-            ? "py-3 bg-white/90 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,30,64,0.08)] border-b border-[var(--outline-variant)]/30"
-            : "py-5 glass-nav"
+            ? "py-1 bg-white/90 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,30,64,0.08)] border-b border-[var(--outline-variant)]/30"
+            : "py-1 glass-nav"
         }`}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
 
           {/* Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-          >
-            <img 
-              src="https://lh3.googleusercontent.com/aida/ADBb0ui6maIo8cTai-tUQnHYIOuA6JleTXnzIbAdVzjyU1dGsOJ_JjmUe1lRsKp_ltKqLAeoRinRMEZBxaw1ISvbjzJfuSY8vvdwjYEkGPMQG_rv3oiGbkulet3dBqBudY--i-VKvWrn7F0ftMSbiAmXPwfkrdCiVKlaHN-lpHpu5EQPTmG1A-Bbgr_dGnewpcTFqOg8LOmhRBoqZgz2wjqvIFW3XtJl-HFSRQQG1bqVoJleRosWgBr5F7zHVqmApMBFbukBj2m0v4QqCg" 
-              alt="SealRight Logo" 
-              className="h-14 w-auto object-contain"
-            />
+          <Link href="/" className="hover:opacity-80 transition-opacity">
+            <Image src="/logo.png" alt="SealRight Logo" width={200} height={100} className="h-20 w-auto scale-[1.4] origin-left" priority />
           </Link>
 
           {/* Desktop Links */}
@@ -162,13 +156,15 @@ export default function Navbar() {
 
           {/* Desktop CTAs */}
           <div className="hidden md:flex items-center gap-3">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.96 }}
-              className="bg-[var(--primary)] text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg shadow-[var(--primary)]/20 hover:brightness-110 transition-all duration-300"
-            >
-              Enquiry Now
-            </motion.button>
+            <Link href="/contact">
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
+                className="bg-[var(--tertiary-fixed-dim)] text-[var(--on-tertiary-fixed)] px-6 py-2.5 rounded-xl text-sm font-bold shadow-[0_4px_12px_rgba(250,189,0,0.35)] hover:brightness-110 transition-all duration-300"
+              >
+                Enquiry Now
+              </motion.button>
+            </Link>
           </div>
 
           {/* Mobile hamburger */}
@@ -235,7 +231,7 @@ export default function Navbar() {
                 <Link
                   href="/contact"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-center bg-[var(--primary)] text-white px-5 py-4 rounded-xl font-bold text-base shadow-lg shadow-[var(--primary)]/20 active:scale-95 transition-all"
+                  className="flex items-center justify-center bg-[var(--tertiary-fixed-dim)] text-[var(--on-tertiary-fixed)] px-5 py-4 rounded-xl font-bold text-base shadow-[0_4px_12px_rgba(250,189,0,0.35)] active:scale-95 transition-all"
                 >
                   Enquiry Now
                 </Link>
