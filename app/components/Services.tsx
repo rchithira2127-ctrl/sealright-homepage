@@ -179,6 +179,83 @@ export default function Services() {
         </div>
       </section>
 
+      {/* ─── Building Renovation Specialties ─── */}
+      <section className="py-24 px-8 bg-surface">
+        <div className="max-w-7xl mx-auto">
+          <div className="mb-16">
+            <span className="uppercase text-xs font-bold tracking-[0.2em] text-on-surface-variant block mb-4">Specialties</span>
+            <h2 className="text-4xl md:text-5xl font-extrabold text-primary tracking-tighter mb-4">Building Renovation</h2>
+            <p className="text-lg text-on-surface-variant max-w-2xl">Targeted renovation services designed to address specific structural and aesthetic needs, ensuring long-term durability and performance.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+            
+            {/* Crack Filling */}
+            <motion.div {...fadeInUp} className="group">
+              <div className="relative overflow-hidden rounded-3xl bg-white aspect-[4/3] mb-8 transition-all duration-500 hover:shadow-premium border border-white">
+                <Image 
+                  src="https://res.cloudinary.com/deaafsb0j/image/upload/v1778596344/seal-right/IMG-20211230-WA0039_kc9eah.jpg"
+                  alt="Crack Filling"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+                <div className="absolute bottom-8 left-8">
+                  <div className="bg-tertiary-fixed-dim text-on-tertiary-fixed p-4 rounded-2xl inline-flex items-center mb-4 shadow-lg">
+                    <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>hardware</span>
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-3xl font-extrabold text-primary mb-4 tracking-tight">Crack Filling</h3>
+              <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Professional crack repair solutions designed to strengthen and protect structures from water seepage, surface damage, and long-term deterioration. We use advanced filling compounds and sealing techniques to restore wall integrity and ensure a smooth, durable finish for both interior and exterior surfaces.</p>
+            </motion.div>
+
+            {/* Toilet Renovation */}
+            <motion.div {...fadeInUp} className="group md:mt-24">
+              <div className="relative overflow-hidden rounded-3xl bg-white aspect-[4/3] mb-8 transition-all duration-500 hover:shadow-premium border border-white">
+                <Image 
+                  src="https://res.cloudinary.com/deaafsb0j/image/upload/v1778680146/seal-right/20260221_115534_qle3aa.jpg"
+                  alt="Toilet Renovation"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+                <div className="absolute bottom-8 left-8">
+                  <div className="bg-tertiary-fixed-dim text-on-tertiary-fixed p-4 rounded-2xl inline-flex items-center mb-4 shadow-lg">
+                    <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>plumbing</span>
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-3xl font-extrabold text-primary mb-4 tracking-tight">Toilet Renovation</h3>
+              <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Complete toilet renovation services focused on modern design, efficient space utilization, and long-lasting performance. Our work includes plumbing upgrades, sanitary fixture installation, waterproofing, wall and floor tiling, electrical fittings, and premium finishing for a clean and functional bathroom environment.</p>
+            </motion.div>
+
+            {/* Terrace Reworking */}
+            <motion.div {...fadeInUp} className="group lg:mt-12">
+              <div className="relative overflow-hidden rounded-3xl bg-white aspect-[4/3] mb-8 transition-all duration-500 hover:shadow-premium border border-white">
+                <Image 
+                  src="https://res.cloudinary.com/deaafsb0j/image/upload/v1778596577/seal-right/IMG_20200715_165305_nowemq.jpg"
+                  alt="Terrace Reworking"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+                <div className="absolute bottom-8 left-8">
+                  <div className="bg-tertiary-fixed-dim text-on-tertiary-fixed p-4 rounded-2xl inline-flex items-center mb-4 shadow-lg">
+                    <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>roofing</span>
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-3xl font-extrabold text-primary mb-4 tracking-tight">Terrace Reworking</h3>
+              <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Comprehensive terrace reworking solutions aimed at improving durability, drainage, and weather resistance. Services include waterproofing, floor relaying, slope correction, crack treatment, tile replacement, and surface finishing to create a safe, leak-proof, and aesthetically enhanced terrace space.</p>
+            </motion.div>
+
+          </div>
+        </div>
+      </section>
+
       {/* ─── Advanced Technology Spotlight ─── */}
       <section className="py-32 px-8 overflow-hidden spotlight-section">
         <div className="max-w-7xl mx-auto">
