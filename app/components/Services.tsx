@@ -63,6 +63,7 @@ export default function Services() {
             sizes="100vw"
             className="object-cover opacity-30 mix-blend-overlay hero-bg-image"
             priority
+            unoptimized
           />
           <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-transparent to-primary"></div>
         </div>
@@ -98,7 +99,7 @@ export default function Services() {
       {/* ─── Interactive Service Grid ─── */}
       <section className="bg-surface-container-low py-24 px-8">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 lg:gap-16">
             
             {/* Service Card 1 */}
             <motion.div {...fadeInUp} className="group">
@@ -109,6 +110,8 @@ export default function Services() {
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  priority
+                  unoptimized
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
                 <div className="absolute bottom-8 left-8">
@@ -125,8 +128,34 @@ export default function Services() {
               </a>
             </motion.div>
 
-            {/* Service Card 2 */}
+            {/* Service Card 2 - PU Grouting */}
             <motion.div {...fadeInUp} className="group md:mt-24">
+              <div className="relative overflow-hidden rounded-3xl bg-white aspect-[4/3] mb-8 transition-all duration-500 hover:shadow-premium border border-white">
+                <Image 
+                  src="https://res.cloudinary.com/deaafsb0j/image/upload/f_auto,q_auto,w_1000/v1778735817/seal-right/20211119_152512_he3w3i.jpg"
+                  alt="PU Grouting"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  unoptimized
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+                <div className="absolute bottom-8 left-8">
+                  <div className="bg-tertiary-fixed-dim text-on-tertiary-fixed p-4 rounded-2xl inline-flex items-center mb-4 shadow-lg">
+                    <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>water_damage</span>
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-3xl font-extrabold text-primary mb-4 tracking-tight">PU Grouting</h3>
+              <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Advanced PU grouting services to stop active water leakage by sealing cracks, joints, and voids with durable waterproof protection.</p>
+              <a className="inline-flex items-center font-bold text-primary group-hover:gap-3 transition-all cursor-pointer" href="#">
+                View Technical Systems 
+                <span className="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+              </a>
+            </motion.div>
+
+            {/* Service Card 3 */}
+            <motion.div {...fadeInUp} className="group">
               <div className="relative overflow-hidden rounded-3xl bg-white aspect-[4/3] mb-8 transition-all duration-500 hover:shadow-premium border border-white">
                 <Image 
                   src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0HXXabvq4fz5yFi_fwFd9XMbafmPQuvVRk5ennMcRZIEM0k91G0nXWehw7eXeBy-jPjovSrmOF2OLWdnLGjsQSdeQ7QT22-eGXyCjLQmNlNXw_TWMMLgqBfhpj2jCTovhL0c5lk--1GkKQxiN_EjogK_dI-DquJmdTufffIRBdjq5-_Z6DuLHxJBpgjAoeWaGbCpcrY4B1VM2w9C6N94zIECUPfkmBKnVF4ODlfzBwySnRkU8BNAPmmXPknLR5ig5NxbL2HlWjZq2"
@@ -134,6 +163,7 @@ export default function Services() {
                   fill
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  unoptimized
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
                 <div className="absolute bottom-8 left-8">
@@ -150,15 +180,16 @@ export default function Services() {
               </a>
             </motion.div>
 
-            {/* Service Card 3 */}
-            <motion.div {...fadeInUp} className="group lg:mt-12">
+            {/* Service Card 4 */}
+            <motion.div {...fadeInUp} className="group md:mt-24">
               <div className="relative overflow-hidden rounded-3xl bg-white aspect-[4/3] mb-8 transition-all duration-500 hover:shadow-premium border border-white">
                 <Image 
-                  src="https://res.cloudinary.com/deaafsb0j/image/upload/v1778596266/seal-right/20220826_113235_udavgx.jpg"
+                  src="https://res.cloudinary.com/deaafsb0j/image/upload/f_auto,q_auto,w_1000/v1778596266/seal-right/20220826_113235_udavgx.jpg"
                   alt="Building Renovation"
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  unoptimized
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
                 <div className="absolute bottom-8 left-8">
@@ -169,6 +200,84 @@ export default function Services() {
               </div>
               <h3 className="text-3xl font-extrabold text-primary mb-4 tracking-tight">Building Renovation</h3>
               <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Complete structural and aesthetic renovation solutions designed to restore, modernize, and enhance residential and commercial buildings.</p>
+              <a className="inline-flex items-center font-bold text-primary group-hover:gap-3 transition-all cursor-pointer" href="#">
+                View Technical Systems 
+                <span className="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+              </a>
+            </motion.div>
+
+            {/* Service Card 5 - Micro Concrete */}
+            <motion.div {...fadeInUp} className="group">
+              <div className="relative overflow-hidden rounded-3xl bg-white aspect-[4/3] mb-8 transition-all duration-500 hover:shadow-premium border border-white">
+                <Image 
+                  src="https://res.cloudinary.com/deaafsb0j/image/upload/f_auto,q_auto,w_1000/v1778596384/seal-right/20260221_131212_urc7io.heic"
+                  alt="Micro Concrete"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  unoptimized
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+                <div className="absolute bottom-8 left-8">
+                  <div className="bg-tertiary-fixed-dim text-on-tertiary-fixed p-4 rounded-2xl inline-flex items-center mb-4 shadow-lg">
+                    <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>construction</span>
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-3xl font-extrabold text-primary mb-4 tracking-tight">Micro Concrete</h3>
+              <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">High-strength micro concrete repair solutions for restoring damaged RCC structures and improving structural durability and stability.</p>
+              <a className="inline-flex items-center font-bold text-primary group-hover:gap-3 transition-all cursor-pointer" href="#">
+                View Technical Systems 
+                <span className="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+              </a>
+            </motion.div>
+
+            {/* Service Card 6 - UG Sump */}
+            <motion.div {...fadeInUp} className="group md:mt-24">
+              <div className="relative overflow-hidden rounded-3xl bg-white aspect-[4/3] mb-8 transition-all duration-500 hover:shadow-premium border border-white">
+                <Image 
+                  src="https://res.cloudinary.com/deaafsb0j/image/upload/f_auto,q_auto,w_1000/v1778740909/seal-right/IMG-20201025-WA0004_y90mei.jpg"
+                  alt="UG Sump"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  unoptimized
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+                <div className="absolute bottom-8 left-8">
+                  <div className="bg-tertiary-fixed-dim text-on-tertiary-fixed p-4 rounded-2xl inline-flex items-center mb-4 shadow-lg">
+                    <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>water</span>
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-3xl font-extrabold text-primary mb-4 tracking-tight">UG Sump</h3>
+              <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Effective underground sump waterproofing services designed to prevent leakage, seepage, and moisture damage in water storage structures.</p>
+              <a className="inline-flex items-center font-bold text-primary group-hover:gap-3 transition-all cursor-pointer" href="#">
+                View Technical Systems 
+                <span className="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+              </a>
+            </motion.div>
+
+            {/* Service Card 7 - Toilet Epoxy Filling */}
+            <motion.div {...fadeInUp} className="group">
+              <div className="relative overflow-hidden rounded-3xl bg-white aspect-[4/3] mb-8 transition-all duration-500 hover:shadow-premium border border-white">
+                <Image 
+                  src="https://res.cloudinary.com/deaafsb0j/image/upload/v1778741955/seal-right/BCO.0d5f4ea0-e053-4d29-b527-3282cfd2a724_ls7b8f.png"
+                  alt="Toilet Epoxy Filling"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  unoptimized
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
+                <div className="absolute bottom-8 left-8">
+                  <div className="bg-tertiary-fixed-dim text-on-tertiary-fixed p-4 rounded-2xl inline-flex items-center mb-4 shadow-lg">
+                    <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>format_color_fill</span>
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-3xl font-extrabold text-primary mb-4 tracking-tight">Toilet Epoxy Filling</h3>
+              <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Durable epoxy filling solutions for sealing bathroom cracks and joints, ensuring strong waterproof protection and long-lasting performance.</p>
               <a className="inline-flex items-center font-bold text-primary group-hover:gap-3 transition-all cursor-pointer" href="#">
                 View Technical Systems 
                 <span className="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
@@ -193,11 +302,12 @@ export default function Services() {
             <motion.div {...fadeInUp} className="group">
               <div className="relative overflow-hidden rounded-3xl bg-white aspect-[4/3] mb-8 transition-all duration-500 hover:shadow-premium border border-white">
                 <Image 
-                  src="https://res.cloudinary.com/deaafsb0j/image/upload/v1778596344/seal-right/IMG-20211230-WA0039_kc9eah.jpg"
+                  src="https://res.cloudinary.com/deaafsb0j/image/upload/f_auto,q_auto,w_1000/v1778596344/seal-right/IMG-20211230-WA0039_kc9eah.jpg"
                   alt="Crack Filling"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  unoptimized
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
                 <div className="absolute bottom-8 left-8">
@@ -207,18 +317,19 @@ export default function Services() {
                 </div>
               </div>
               <h3 className="text-3xl font-extrabold text-primary mb-4 tracking-tight">Crack Filling</h3>
-              <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Professional crack repair solutions designed to strengthen and protect structures from water seepage, surface damage, and long-term deterioration. We use advanced filling compounds and sealing techniques to restore wall integrity and ensure a smooth, durable finish for both interior and exterior surfaces.</p>
+              <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Professional crack sealing services designed to prevent seepage, strengthen surfaces, and protect structures from further damage.</p>
             </motion.div>
 
             {/* Toilet Renovation */}
             <motion.div {...fadeInUp} className="group md:mt-24">
               <div className="relative overflow-hidden rounded-3xl bg-white aspect-[4/3] mb-8 transition-all duration-500 hover:shadow-premium border border-white">
                 <Image 
-                  src="https://res.cloudinary.com/deaafsb0j/image/upload/v1778680146/seal-right/20260221_115534_qle3aa.jpg"
+                  src="https://res.cloudinary.com/deaafsb0j/image/upload/f_auto,q_auto,w_1000/v1778680146/seal-right/20260221_115534_qle3aa.jpg"
                   alt="Toilet Renovation"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  unoptimized
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
                 <div className="absolute bottom-8 left-8">
@@ -228,18 +339,19 @@ export default function Services() {
                 </div>
               </div>
               <h3 className="text-3xl font-extrabold text-primary mb-4 tracking-tight">Toilet Renovation</h3>
-              <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Complete toilet renovation services focused on modern design, efficient space utilization, and long-lasting performance. Our work includes plumbing upgrades, sanitary fixture installation, waterproofing, wall and floor tiling, electrical fittings, and premium finishing for a clean and functional bathroom environment.</p>
+              <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Modern toilet renovation services including tiling, plumbing, waterproofing, sanitary fittings, and complete interior finishing.</p>
             </motion.div>
 
             {/* Terrace Reworking */}
             <motion.div {...fadeInUp} className="group lg:mt-12">
               <div className="relative overflow-hidden rounded-3xl bg-white aspect-[4/3] mb-8 transition-all duration-500 hover:shadow-premium border border-white">
                 <Image 
-                  src="https://res.cloudinary.com/deaafsb0j/image/upload/v1778596577/seal-right/IMG_20200715_165305_nowemq.jpg"
+                  src="https://res.cloudinary.com/deaafsb0j/image/upload/f_auto,q_auto,w_1000/v1778596577/seal-right/IMG_20200715_165305_nowemq.jpg"
                   alt="Terrace Reworking"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  unoptimized
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent"></div>
                 <div className="absolute bottom-8 left-8">
@@ -249,7 +361,7 @@ export default function Services() {
                 </div>
               </div>
               <h3 className="text-3xl font-extrabold text-primary mb-4 tracking-tight">Terrace Reworking</h3>
-              <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Comprehensive terrace reworking solutions aimed at improving durability, drainage, and weather resistance. Services include waterproofing, floor relaying, slope correction, crack treatment, tile replacement, and surface finishing to create a safe, leak-proof, and aesthetically enhanced terrace space.</p>
+              <p className="text-on-surface-variant mb-6 leading-relaxed text-lg">Reliable terrace reworking solutions focused on waterproofing, drainage correction, tile replacement, and long-lasting surface protection.</p>
             </motion.div>
 
           </div>
@@ -275,6 +387,7 @@ export default function Services() {
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover spotlight-image"
+                    unoptimized
                   />
                 </div>
               </motion.div>
@@ -346,6 +459,7 @@ export default function Services() {
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover grayscale"
+                unoptimized
               />
               <div className="absolute inset-0 bg-gradient-to-r from-primary to-transparent z-20"></div>
             </div>
