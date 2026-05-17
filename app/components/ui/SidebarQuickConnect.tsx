@@ -28,18 +28,6 @@ export default function SidebarQuickConnect() {
         <WhatsappIcon className="w-5 h-5" />
       </motion.a>
 
-      {/* Divider */}
-      <div className="w-8 h-px bg-white/10" />
-
-      {/* Help / FAQ Icon */}
-      <motion.a
-        href="/contact"
-        title="Contact Support"
-        whileHover={{ scale: 1.1, x: -2 }}
-        className="text-white/60 hover:text-white transition-colors"
-      >
-        <span className="material-symbols-outlined text-2xl">help</span>
-      </motion.a>
     </aside>
   );
 }
